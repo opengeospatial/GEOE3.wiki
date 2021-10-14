@@ -10,71 +10,76 @@ NOTE A dataset may be a smaller grouping of data which, though limited by some c
 
 [Source: ISO/TS 19115-1:2014, 4.3] 
 
-### **Digital Elevation Model (DEM):** dataset of elevation values that are assigned algorithmically to 2-dimensional coordinates 
+### **Digital Elevation Model (DEM):** 
+dataset of elevation values that are assigned algorithmically to 2-dimensional coordinates 
 
 [Source: ISO/TS 19101-2] 
 
-### **Digital Surface Model (DSM):** digital elevation model (DEM) that depicts the elevations of the top surfaces of buildings, trees, towers, and other features elevated above the bare earth 
+### **Digital Surface Model (DSM):** 
+digital elevation model (DEM) that depicts the elevations of the top surfaces of buildings, trees, towers, and other features elevated above the bare earth 
 
 Note 1 to entry: DSMs are especially relevant for telecommunications management, air safety, forest management, and 3-D modelling and simulation. 
 
 [Source: ISO/TS 19159-2:2016, 4.12] 
  
-### **Ecosystem:** I have not found an official definition 
-
 ### **Features:** abstraction of real world phenomena 
 
 Note 1 to entry: A feature may occur as a type or an instance. Feature type or feature instance shall be used when only one is meant. 
 
 [Source: ISO/TS 19101-1:2014, 4.1.11] 
 
- 
-### **High-value datasets:** documents the re-use of which is associated with important benefits for society, the environment and the economy, in particular because of their suitability for the creation of value-added services, applications and new, high-quality and decent jobs, and of the number of potential beneficiaries of the value-added services and applications based on those datasets 
+### **High-value datasets:** 
+Documents the re-use of which is associated with important benefits for society, the environment and the economy, in particular because of their suitability for the creation of value-added services, applications and new, high-quality and decent jobs, and of the number of potential beneficiaries of the value-added services and applications based on those datasets 
 
 [Source: Directive (EU) 2019/1024 of the European Parliament and of the Council of 20 June 2019 on open data and the re-use of public sector information. Article nº 2 (10) (https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32019L1024&from=EN)] 
 
-### **Infrastructure for spatial information:** metadata, spatial data sets and spatial data services; network services and technologies; agreements on sharing, access and use; and coordination and monitoring mechanisms, processes and procedures, established, operated or made available in accordance with INSPIRE Directive. 
-
+### **Infrastructure for spatial information:** 
+Metadata, spatial data sets and spatial data services; network services and technologies; agreements on sharing, access and use; and coordination and monitoring mechanisms, processes and procedures, established, operated or made available in accordance with INSPIRE Directive.
 [Source: INSPIRE article nº 3.1 Directive https://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2007:108:0001:0014:EN:PDF] 
 
-### **Interface:** named set of operations (specification of a transformation or query that an object may be called to execute) that characterize the behaviour of an entity (something that has separate and distinct existence and objective or conceptual reality) 
+### **Interface:** 
+Named set of operations (specification of a transformation or query that an object may be called to execute) that characterize the behaviour of an entity (something that has separate and distinct existence and objective or conceptual reality) 
 
 [Source: ISO/TS 19119:2016, 4.1.8] 
 
-
-### **Interoperability:** capability to communicate, execute programs, or transfer data among various functional units in a manner that requires the user to have little or no knowledge of the unique characteristics of those units. 
+### **Interoperability:** 
+Capability to communicate, execute programs, or transfer data among various functional units in a manner that requires the user to have little or no knowledge of the unique characteristics of those units. 
 
 [Source: ISO/IEC 2382:2009, 2121317] 
 
-
-### **Metadata:** information describing spatial data sets and spatial data services and making it possible to discover, inventory and use them. 
+### **Metadata:** 
+Information describing spatial data sets and spatial data services and making it possible to discover, inventory and use them. 
 
 [Source: INSPIRE Directive article nº 3.6 https://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2007:108:0001:0014:EN:PDF] 
 
- 
 Service: distinct part of the functionality that is provided by an entity through interfaces.  
 
 [Source: ISO 19119:2005, 4.1] 
 
  
-### **OGC API:** The OGC API family of standards are being developed to make it easy for anyone to provide geospatial data to the web. These standards build upon the legacy of the OGC Web Service standards (WMS, WFS, WCS, WPS, etc.), but define resource-centric APIs that take advantage of modern web development practices. This web page provides information on these standards in a consolidated location. 
+### **OGC API:** 
+The OGC API family of standards are being developed to make it easy for anyone to provide geospatial data to the web. These standards build upon the legacy of the OGC Web Service standards (WMS, WFS, WCS, WPS, etc.), but define resource-centric APIs that take advantage of modern web development practices. This web page provides information on these standards in a consolidated location. 
 
 These standards are being constructed as "building blocks" that can be used to assemble novel APIs for web access to geospatial content. The building blocks are defined not only by the requirements of the specific standards, but also through interoperability prototyping and testing in OGC's Innovation Program. 
 
 [Source: https://ogcapi.ogc.org/] 
 
-### **OGC API – Features:** It is a multi-part standard that offers the capability to create, modify, and query spatial data on the Web and specifies requirements and recommendations for APIs that want to follow a standard way of sharing feature data. 
+### **OGC API – Features:** 
+It is a multi-part standard that offers the capability to create, modify, and query spatial data on the Web and specifies requirements and recommendations for APIs that want to follow a standard way of sharing feature data. 
 
 [Source: https://ogcapi.ogc.org/features/] 
 
-OGC API – Coverages: It allows discovery, visualization and query of complex raster stacks and data cubes. 
+### **OGC API – Coverages:** 
+It allows discovery, visualization and query of complex raster stacks and data cubes. 
 
 [Source: https://ogcapi.ogc.org/coverages/] 
 
-### **OGC API – Environmental Data Retrieval:** Environmental Data Retrieval (EDR) API provides a family of lightweight interfaces to access Environmental Data resources. Each resource addressed by an EDR API maps to a defined query pattern. 
+### **OGC API – Environmental Data Retrieval:** 
+Environmental Data Retrieval (EDR) API provides a family of lightweight interfaces to access Environmental Data resources. Each resource addressed by an EDR API maps to a defined query pattern. 
 
 [Source: https://ogcapi.ogc.org/edr/] 
 
-### **Table Joining Service (TJS):** The Table Joining Service enables the publication of tabular information about geographic features, and the joining of these tables to their geographic features so that the information can be mapped or processed in a geographic information system. 
+### **Table Joining Service (TJS):** 
+The Table Joining Service enables the publication of tabular information about geographic features, and the joining of these tables to their geographic features so that the information can be mapped or processed in a geographic information system. 
 
 [Source: OpenGIS® Georeferenced Table Joining Service Implementation Standard https://portal.ogc.org/files/?artifact_id=40095] 
