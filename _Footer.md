@@ -1,1 +1,1 @@
-Visit the [GEOE3 Web-Site](https://geoe3.eu)
+Visit the [GEOE3.eu Web-Site](https://geoe3.eu)
