@@ -1,1 +1,0 @@
-[Glossary](https://github.com/opengeospatial/GEOE3/wiki/Glossary) 
