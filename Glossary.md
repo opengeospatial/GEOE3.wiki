@@ -1,4 +1,3 @@
-# Glossary
 Definitions of words or terms that are on the GEOE3 Web-Site https://geoe3.eu/ 
 
 ### **Coverage: **
