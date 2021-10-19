@@ -2,6 +2,7 @@ Definitions of words or terms that are on the GEOE3 Web-Site https://geoe3.eu/
 
 ### **Coverage:**
 feature that acts as a function to return values from its range for any direct position within its spatial, temporal or spatiotemporal domain 
+
 [Source: ISO 19123:2005, 4.1.7] 
 
 ### **Dataset:** identifiable collection of data 
@@ -51,7 +52,8 @@ Information describing spatial data sets and spatial data services and making it
 
 [Source: INSPIRE Directive article nº 3.6 https://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2007:108:0001:0014:EN:PDF] 
 
-Service: distinct part of the functionality that is provided by an entity through interfaces.  
+### **Service:** 
+Distinct part of the functionality that is provided by an entity through interfaces.  
 
 [Source: ISO 19119:2005, 4.1] 
 
