@@ -24,7 +24,8 @@ Note 1 to entry: DSMs are especially relevant for telecommunications management,
 
 [Source: ISO/TS 19159-2:2016, 4.12] 
  
-### **Features:** abstraction of real world phenomena 
+### **Features:** 
+Abstraction of real world phenomena.
 
 Note 1 to entry: A feature may occur as a type or an instance. Feature type or feature instance shall be used when only one is meant. 
 
