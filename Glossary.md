@@ -1,6 +1,6 @@
 Definitions of words or terms that are on the GEOE3 Web-Site https://geoe3.eu/ 
 
-### **Coverage: **
+### **Coverage:**
 feature that acts as a function to return values from its range for any direct position within its spatial, temporal or spatiotemporal domain 
 [Source: ISO 19123:2005, 4.1.7] 
 
