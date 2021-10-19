@@ -6,7 +6,8 @@ feature that acts as a function to return values from its range for any direct p
 [Source: ISO 19123:2005, 4.1.7] 
 
 ### **Dataset:** 
-Identifiable collection of data 
+Identifiable collection of data.
+
 NOTE A dataset may be a smaller grouping of data which, though limited by some constraint such as spatial extent or feature type, is located physically within a larger dataset. Theoretically, a dataset may be as small as a single feature or feature attribute contained within a larger dataset. A hardcopy map or chart may be considered a dataset. 
 
 [Source: ISO/TS 19115-1:2014, 4.3] 
