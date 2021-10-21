@@ -8,6 +8,7 @@ This wiki includes operational processes, which support publishing actively used
 
 This wiki page covers: 
 * The excel sheet of quality rules 
+* Theoretical background of quality rules
 * Publication process of quality rules
 * Applying quality rules for applications
 * Error messages of quality report
@@ -162,11 +163,11 @@ You can set the status of implementation by using drop-down menus in Excel or ty
 |Status|Definition|
 |:---|:---|
 |**Draft**|Development team or a theme can create new rules, which will automatically belong to the draft phase at first. You can freely modify draft rules without creating a new version. The rules that are in the draft phase will be defined for the implementation and owned by their author.|
-|**Definition ready**|When the draft is complete, the status of implementation changes. The rule to be accepted for the definition is placed in the ’definition ready’ state to wait for a review with the other party.|
+|**Definition ready**|When the draft is complete, the status of implementation changes. The rule to be accepted for the definition is placed in the ’definition ready’ state for waiting for a review of the other stakeholders.|
 |**In the work queue**|If rule and its definition are accepted by consensus, the rule will be set into ’in the work queue’ state. In this case, the product owner will prioritize the rule and it will move into ’under implementation’ category.| 
 |**Under implementation**|The status will change into ’Under implementation’ when the rule moves into development period.|
 |**Implemented**|The rule is implemented on the application and it will be published to the users with the next application version.|
-|**Deletion**|Implemented rule or some version of it will be completely removed from database. The corresponding row in Excel will remain but the status will change to ’Deletion’. Also, removable rules will be moved into ’deleted rules’ tab in Excel.|
+|**Deletion**|Implemented rule or some version of it will be completely removed from database. The corresponding row in Excel will remain but the status will change to ’Deletion’. Also, removable rules will move into ’deleted rules’ tab in Excel.|
 |**Disabled**|Implemented rule is disabled and GeoE3 Quality Software doesn’t check the rule although its application implementation has not been removed. That means you can easily reactivate the rule.|
 
 ### Version Control
@@ -177,15 +178,15 @@ Principles:
 
 The versions are managed at two different levels:
 1) **The newest version of Excel sheet is always stored online**
-* After every modification, you should save Excel sheet to online in order to ensure that the newest version is achievable online. 
-  * The work can be unfinished when you commit changes (see [Implementation status](#Implementation-status). Every time you save the sheet, you should also upload it to online. 
-  * Report your changes to the commit message.
-  * It is forbidden to keep and modify local version of the file without uploading it to online.
+  * After every modification, you should save Excel sheet to online in order to ensure that the newest version is achievable online. 
+    * The work can be unfinished when you commit changes (see [Implementation status](#Implementation-status). Every time you save the sheet, you should also upload it to online. 
+    * Report your changes to the commit message.
+    * It is forbidden to keep and modify local version of the file without uploading it to online.
 2) **The newest versions of quality rules are stored into Excel file**
-* Creating a new quality rule or editing existing rule starts always on a new row. 
-  * Every new rule has unique identifier i.e. so-called ID: ExampleRule001
-  * When existing rule is modified, sequential number will arise or increase in a form of .1: ExampleRule001.1
-* Never delete any rules from Excel
+  * Creating a new quality rule or editing existing rule starts always on a new row. 
+    * Every new rule has unique identifier i.e. so-called ID: ExampleRule001
+    * When existing rule is modified, sequential number will arise or increase in a form of .1: ExampleRule001.1
+  * Never delete any rules from Excel
 
 
 
@@ -272,7 +273,7 @@ It is possible to make following changes without going through the theme:
 
 
 # Constructing Quality Rules and Writing Structure
-Quality rules are always written with same format according to **RuleSpeak**-instructions. Consistent spelling is clearer for end users and makes reading quality report easier. 
+Quality rules are always written with same format according to [RuleSpeak](http://www.rulespeak.com/en/Basic%20RuleSpeak%20Dos%20and%20Donts%20v2-2-5.pdf)-guidelines. Consistent spelling is clearer for end users and makes reading quality report easier. 
 
 ## Usable key words for error messages and definitions
 * Always use negative expression in error messages to describe what is incorrect. Please use keywords is/are not or cannot be.
@@ -298,8 +299,331 @@ GeoE3 Quality Software contains a simple model where consequences of errors are 
 **Note!** If error concequences doesn’t correspond to the theme, it is possible to develop more consequences for the errors. In that case, the product owners should agree additions.  
 
 ## Quality Rule Spellings According to its Theme
+<table style="width:100%">
+<tbody>
+<tr>
+<td>QUALITY FACTOR ELEMENT</td>
+<td>RULE TYPE</td>
+<td>Example theme or target category</td>
+<td>IN DATABASE (subtype)</td>
+<td>Severity level of example question</td>
+<td>DESCRIPTIVE QUESTION</td>
+<td>EXAMPLE ERROR MESSAGE</td>
+<td>EXAMPLE DEFINITION</td>
+</tr>
+<tr>
+<td colspan="8">Format Consistency</td>
+</tr>
+<tr>
+<td rowspan="4">"degree to which data are stored in accordance with the physical structure of the dataset" (ISO 19157)</td>
+<td>Data type</td>
+<td>All</td>
+<td>TYPE</td>
+<td>Note</td>
+<td>Does attribute information X have data type Y?&nbsp;</td>
+<td>Data type of attribute XXX is not YYY.</td>
+<td>Data type of attribute information XXX must be YYY.</td>
+</tr>
+<tr>
+<td>Association</td>
+<td>All</td>
+<td>COMPOSITE</td>
+<td>Note</td>
+<td>Does one or the other attribute information have value X?&nbsp;</td>
+<td>Both XXX and YYY attributes cannot be empty at the same time.</td>
+<td>At least one of the attribute information X or Y must have value based on data model.</td>
+</tr>
+<tr>
+<td>String length</td>
+<td>All</td>
+<td>CHAR_LENGTH</td>
+<td>Note</td>
+<td>Does string Y have not more than N characters?&nbsp;</td>
+<td>The length of the XXX attribute is not maximum/minimum/exactly N characters. <br /><br />OR <br /><br />The length of the XXX attribute string is not 1-5 characters. &nbsp;</td>
+<td>The length of the attribute string XXX must be maximum/minimum/exactly N characters.&nbsp;</td>
+</tr>
+<tr>
+<td>Geometry type</td>
+<td>All</td>
+<td>GEOM_TYPE</td>
+<td>Discard</td>
+<td>Does geometry X have type Y?</td>
+<td>Geometry type cannot be point.</td>
+<td>Geometry type must be point.</td>
+</tr>
+<tr>
+<td colspan="8">Completeness omission</td>
+</tr>
+<tr>
+<td rowspan="3">"Data has missing information that should be included according to its definition"</td>
+<td>Missing attribute information</td>
+<td>Buildings and structures</td>
+<td>NOT_NULL</td>
+<td>Note</td>
+<td>Is field empty or NULL?</td>
+<td>The value of the attribute information XXX cannot be empty.&nbsp;</td>
+<td>Attribute information XXX must have value based on data model.&nbsp;</td>
+</tr>
+<tr>
+<td>Missing attribute information</td>
+<td>All</td>
+<td>NOT_NULL</td>
+<td>Note</td>
+<td>Is field empty or NULL?</td>
+<td>The value of the attribute information XXX cannot be empty.&nbsp;</td>
+<td>Attribute information XXX must have value based on data model.&nbsp;</td>
+</tr>
+<tr>
+<td>Missing geometry information</td>
+<td>All</td>
+<td>EMPTY_GEOM</td>
+<td>Discard</td>
+<td>Does feature have geometry?</td>
+<td>Geometry cannot be empty.</td>
+<td>Feature must have geometry.</td>
+</tr>
+<tr>
+<td colspan="8">Domain Consistency</td>
+</tr>
+<tr>
+<td rowspan="5">"Adherence of values to the value domains or value range&rdquo;</td>
+<td>Value range</td>
+<td>All</td>
+<td>RANGE</td>
+<td>Note</td>
+<td>Is the value between A&hellip;N?</td>
+<td>The value of the attribute XXX is not in allowed range (A-N)?&nbsp;</td>
+<td>The value of the attribute XXX must be in the allowed range (A-N)</td>
+</tr>
+<tr>
+<td>Value domain</td>
+<td>All</td>
+<td>IN</td>
+<td>Note</td>
+<td>Is the value in the list A, B, C, D?</td>
+<td>The value of the attribute XXX is not in allowed value domain: a, b, c, d</td>
+<td>The value of the attribute XXX must be in the allowed value domain:&nbsp;a, b, c, d</td>
+</tr>
+<tr>
+<td>Value domain</td>
+<td>Addresses</td>
+<td>SQL</td>
+<td>Discard</td>
+<td>Is value in the internal and/or external reference dataset?</td>
+<td>Address value is not in the municipality&rsquo;s road register.</td>
+<td>Address value must be in the municipality&rsquo;s road register.</td>
+</tr>
+<tr>
+<td>Value comparison</td>
+<td>All</td>
+<td>COMPARE</td>
+<td>Note</td>
+<td>Is value X smaller than value Y?</td>
+<td>The attribute value XXX is not greater than attribute value YYY.</td>
+<td>The attribute value XXX must be greater than attribute value YYY.</td>
+</tr>
+<tr>
+<td>String</td>
+<td>All</td>
+<td>REGEX</td>
+<td>Discard</td>
+<td>Is character of the text X?</td>
+<td>The first character of the attribute value XXX is not allowed.</td>
+<td>The first character of the attribute XXX must be numerical (&ldquo;allowed characters&rdquo;).</td>
+</tr>
+<tr>
+<td colspan="8">Conceptual Consistency</td>
+</tr>
+<tr>
+<td rowspan="14">"adherence to rules of the conceptual schema"</td>
+<td>Uniqueness</td>
+<td>All</td>
+<td>UNIQUE</td>
+<td>Discard</td>
+<td>Is ID unique for all features during the execution?</td>
+<td>The attribute information XXX is not unique among all features in the dataset.</td>
+<td>The attribute information XXX must be unique among all features in the dataset.&nbsp;</td>
+</tr>
+<tr>
+<td>Uniqueness</td>
+<td>Addresses</td>
+<td>MATCHES</td>
+<td>Discard</td>
+<td>Does attribute information or geometry of features X1 and X2 match each other?</td>
+<td>Features with the same address point does not have identical attribute information or geometry.&nbsp;</td>
+<td>Features with the same address point must have identical attribute information or geometry.</td>
+</tr>
+<tr>
+<td>Geometry consistency</td>
+<td>All</td>
+<td>GEOM</td>
+<td>Discard</td>
+<td>Does feature X correspond to principles of the OGC Simple Feature?</td>
+<td>Geometry cannot intersect to itself or contain duplicate points.&nbsp;</td>
+<td>The feature must follow the standard of OGC Simple Feature:<br />- Geometry cannot intersect to itself<br />- Geometry cannot contain duplicate points</td>
+</tr>
+<tr>
+<td>Geometry consistency</td>
+<td>All</td>
+<td>SPIKE</td>
+<td>Discard</td>
+<td>Is the angle between lines of the feature outer bounds greater than the spike threshold?&nbsp;</td>
+<td>The outer bound of the feature cannot contain spikes i.e. the angle between lines cannot be smaller than X degrees.</td>
+<td>The angle between lines of the feature outer bounds must be greater than X degrees.&nbsp;</td>
+</tr>
+<tr>
+<td>Geometry consistency</td>
+<td>Building</td>
+<td>3D_GEOM</td>
+<td>Discard</td>
+<td>&nbsp;</td>
+<td>3D-geometry cannot be divided into several parts due to cavity.</td>
+<td>3D geometry must be coherent.</td>
+</tr>
+<tr>
+<td>Geometry shape</td>
+<td>All</td>
+<td>GEOM_AREA</td>
+<td>Discard</td>
+<td>Is area at least thousand m&sup2;?</td>
+<td>The area of the geometry is not X m&sup2; at minimum.</td>
+<td>The area of the geometry must be at least X m&sup2;.</td>
+</tr>
+<tr>
+<td>Geometry shape</td>
+<td>Road segment</td>
+<td>GEOM_LENGTH</td>
+<td>Discard</td>
+<td>Is road segment at least two meters long?</td>
+<td>Feature line geometry is not X meters at minimum.&nbsp;</td>
+<td>Feature line geometry must be at least two meters long.&nbsp;</td>
+</tr>
+<tr>
+<td>Geometry shape</td>
+<td>Road segment</td>
+<td>VERTEX_COUNT</td>
+<td>Discard</td>
+<td>Does geometry contain at least X vertices?</td>
+<td>The number of vertices in geometry cannot be greater than X.</td>
+<td>The number of vertices in geometry must be greater than thousand.</td>
+</tr>
+<tr>
+<td>Geometry value consistency</td>
+<td>Road segment</td>
+<td>M_VALUE_ORDER</td>
+<td>Discard</td>
+<td>Are values in ascending order?</td>
+<td>M-values of the line geometry are not in ascending order.</td>
+<td>M-values of the line geometry must be in ascending order.</td>
+</tr>
+<tr>
+<td>Geometry value consistency</td>
+<td>Road segment</td>
+<td>M_VALUE_START</td>
+<td>Discard</td>
+<td>Is the first value zero?</td>
+<td>The first M-value of the line geometry cannot be zero.</td>
+<td>The first M-value of the line geometry must be zero.&nbsp;</td>
+</tr>
+<tr>
+<td>Geometry orientation</td>
+<td>Road segment</td>
+<td>&nbsp;</td>
+<td>Discard</td>
+<td>Does the start point locate in correct coordinates in relation to the endpoint?&nbsp;</td>
+<td>The start point of the line geometry is not further or as south as the endpoint.</td>
+<td>The start point of line geometry must be further or as south as the endpoint.</td>
+</tr>
+<tr>
+<td>Geometry orientation</td>
+<td>Road segment</td>
+<td>COMPARE_ENDPOINTS</td>
+<td>Discard</td>
+<td>Does the start point locate in correct coordinates in relation to the endpoint?</td>
+<td>The start point of the line geometry is not further or as west as the endpoint and geometry is completely parallel to east-west direction.&nbsp;</td>
+<td>The start point of line geometry must be further west if geometry is completely parallel to east-west direction.&nbsp;</td>
+</tr>
+<tr>
+<td>Geometry orientation</td>
+<td>Building</td>
+<td>3D_SEM_NORMAL_ORIENTATION</td>
+<td>Discard</td>
+<td>&nbsp;</td>
+<td>The normal of the floor cannot be downwardly oriented.</td>
+<td>The normal of the floor must be downwardly oriented.</td>
+</tr>
+<tr>
+<td>Geometry orientation</td>
+<td>Building</td>
+<td>3D_SEM_COUNT</td>
+<td>Discard</td>
+<td>&nbsp;</td>
+<td>None face of 3D building geometry is defined as a roof.</td>
+<td>At least one face of a 3D building geometry must be defined as a roof.&nbsp;</td>
+</tr>
+<tr>
+<td colspan="8">Topological Consistency</td>
+</tr>
+<tr>
+<td rowspan="6">"correctness of the explicitly encoded topological characteristics of a dataset"</td>
+<td>Geometry overlapping</td>
+<td>All</td>
+<td>OVERLAPS</td>
+<td>Discard</td>
+<td>Is feature X overlapping with another feature?&nbsp;</td>
+<td>The geometry of two or more features cannot overlap. <br /><br />OR<br /><br />The geometry of two or more features cannot overlap more than 5 % of their areas.</td>
+<td>The geometry of features must be separate or adjacent in relation to each other. <br /><br />OR<br /><br />Overlapping area of two features must be smaller than 5 % of their areas.&nbsp;</td>
+</tr>
+<tr>
+<td>Geometry overlapping</td>
+<td>All</td>
+<td>OVERLAPS?</td>
+<td>?</td>
+<td>Does feature have to be overlapping some other target class or geometry?&nbsp;</td>
+<td>Geometry cannot overlap any else than certain features: a, b, c, d</td>
+<td>Geometry must overlap with following feature classes: a, b, c, d</td>
+</tr>
+<tr>
+<td>Geometry overlapping</td>
+<td>All</td>
+<td>OVERLAPS?</td>
+<td>?</td>
+<td>Can feature overlap only certain target categories?</td>
+<td>Geometry cannot overlap any else than certain target categories: a, b, c, d</td>
+<td>Geometry must overlap only certain target categories: a, b, c, d</td>
+</tr>
+<tr>
+<td>Geometry within</td>
+<td>All</td>
+<td>WITHIN</td>
+<td>Discard</td>
+<td>Is the feature inside a certain area or within a certain distance?</td>
+<td>Feature XXX cannot be outside of area YYY.&nbsp;</td>
+<td>Feature XXX must be inside area YYY.&nbsp;</td>
+</tr>
+<tr>
+<td>Distance between geometries</td>
+<td>Building</td>
+<td>&nbsp;DISTANCE</td>
+<td>Discard</td>
+<td>Is the feature within x distance of another feature?</td>
+<td>Part of the building geometry cannot be further than X meters from another part of building geometry that belongs to the same building.</td>
+<td>Part of the building geometry must be closer than X meters from another part of building geometry that belongs to the same building.&nbsp;</td>
+</tr>
+<tr>
+<td>Vertical distance between geometries</td>
+<td>Building</td>
+<td>3D_SEM_COMPARE_HEIGHTS</td>
+<td>Discard</td>
+<td>&nbsp;</td>
+<td>The maximum height of the floor cannot be smaller than maximum height of the roof.</td>
+<td>The maximum height of the floor must be smaller than maximum height of the roof.</td>
+</tr>
+</tbody>
+</table>
 
+# Publishing Quality Rules
+The quality rules will always be published at the same time, when the new application version is published. The end-user should have access to the document that defines the newest version of the quality rules corresponding to the database. That report will benefit end-users by helping them to respond and investigate the defined quality specification. It is important to describe quality of the assured data. 
 
-Super big table coming soon....
-
-
+* Rules are published every time, when the quality monitoring software and the database are moved into the testing or production environment of geospatial data producters. 
+* The publication of quality rules is always syncronized to the database. That means, they both has the same timestamp.
