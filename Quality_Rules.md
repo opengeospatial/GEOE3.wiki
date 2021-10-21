@@ -1,8 +1,8 @@
 # Background
 
-This wiki page has been developed in the GeoE3 project for helping data suppliers, data integrators and data users to manage data quality using quality rules. This approach was originally developed in ESDIN project followed by ELF project. Quality rules then were further developed by the National Land Survey of Finland. The wiki is partially based on the book _Modeling Guide for 3D Objects_ produced by SIG3D Quality Working Group in 2014.
+This wiki page has been developed in the GeoE3 project for helping data producers, data suppliers, data integrators and data users to manage data quality using quality rules. This approach was originally developed in ESDIN project followed by ELF project. Quality rules then were further developed by the National Land Survey of Finland. The wiki is partially based on the book 'Modeling Guide for 3D Objects' produced by SIG3D Quality Working Group in 2014.
 
-The goals of GeoE3 (Geospatially Enabled Ecosystem for Europe) -project are 1) to enhance accessibility and interoperability of the geospatial and other data, 2) to dynamically harmonize the geospatial data based on use cases and new APIs, and 3) to build an ecosystem based on national platforms. The project started October 2020 and will last 3 years. More info on the project websites and wiki main page.
+The goals of GeoE3 (Geospatially Enabled Ecosystem for Europe) -project are 1) to enhance accessibility and interoperability of the geospatial and other data, 2) to dynamically harmonize the geospatial data based on use cases and new APIs, and 3) to build an ecosystem based on national platforms. The project started October 2020 and will last 3 years. More info on the project [website](https://geoe3.eu/blog/) and main wiki page.
 
 This wiki includes operational processes, which support publishing actively used quality rules for customers/users and avoid controlling conflicts. 
 
@@ -70,7 +70,7 @@ The quality rules are focused only on logical consistency component as they can 
 
 It should be noted that correctness errors may cause completeness errors. For example, if some attribute is missing, it is more like conceptual error than omission because the data set does not comply with its conceptual schema. 
 
-The rules can be applied automatically to data sets by using FME-scripts or some open source alternative. Quality rules are based on general management of quality in data provider organization. 
+The rules can be applied automatically to data sets by using FME-scripts or some open source alternative. 
 
 Source: ISO 19157 standard, ESDIN Quality Final Report
 
@@ -134,13 +134,13 @@ Main steps of the process:
 
 **Note!** Please check the scenario flowcharts for the different use cases before making any changes.
 
-1. Create new quality rule (ADD LINKS)
-2. Change implemented quality rule (published rule)
-3. Change or delete quality rule under implementation (unpublished rule)
-4. Disable quality rule
-5. Re-enable quality rule
-6. Delete implemented quality rule
-7. Edit spelling of implemented quality rule.
+1. [Create new quality rule](#Create-New-Quality-Rule)
+2. [Change implemented quality rule (published rule)](#Change-Implemented-Quality-Rule-(Published-Rule))
+3. [Change or delete quality rule under implementation (unpublished rule)](#Change-or-Delete-the-Rule-under-Implementation-(Unpublished-Rule))
+4. [Disable quality rule](#Disable-the-Quality-Rule)
+5. [Re-enable quality rule](#Re-enable-the-Quality-Rule)
+6. [Delete implemented quality rule](#Delete-Implemented-Quality-Rule)
+7. [Edit spelling of implemented quality rule](#Edit-Spelling-of-the-Implemented-Quality-Rule)
 
 ## Controlling Quality Rules in a Spreadsheet
 ### Definitions
@@ -149,7 +149,7 @@ Main steps of the process:
 |**Excel sheet of quality rules**|Excel file that contains definitions of quality rules. It is stored in the Confluence to ensure that newest version is always achievable for every user. It is forbidden to keep local copy of the file and modify it over time without saving newest version to Confluence after every modification. <br><br>Common rules are stored into one Excel file and each theme has its own file. The rules will be moved into one Excel file for customer publication.|
 |**Quality rules storage**|Database containing information of quality rules for application use|
 |**Type of quality rules in database**|The type of quality rule in database corresponds to the technical implementation. One type is suitable for limited number of different rules, but it always has similar definition and error message.|
-|**Implementation status**|Implementation status is a value domain representing implementation phase and life cycle. (See Implementation status)|
+|**Implementation status**|Implementation status is a value domain representing implementation phase and life cycle. (See [Implementation status](#Implementation-status)|
 |**Version**|Quality rule version. Version number increases every time when quality rule is modified in database. <br><br> An increment in version number affects the quality rule ID. New version is combination of existing ID value and sequential number in form of .1 <br><br>For example: <br> <ul><li>YhtGeom001 → YhtGeom001.1 → YhtGeom001.2</li><li>YhtGeom002 → YhtGeom002.1 → YhtGeom002.2</li></ul>|
 |**Quality rule ID**|Quality rule ID is an identification value that identifies the existing version. The changes in version affects to ID (see version)|
 |**GeoE3 quality software**|Example program that applies quality rules automatically for to the data sets. Property of NLS-FI.|
@@ -173,12 +173,12 @@ You can set the status of implementation by using drop-down menus in Excel or ty
 Principles:
 * If you are editing spreadsheet, you always must commit changes to online when you finish editing (e.g. after workday), so the risk of conflicts is minimized. 
 * Communication about the requirements of the theme is recommendable with the data producer(s). 
-* As a default, you shouldn’t modify the existing rule, which definition is at least “ready”. It is preferable to create a new version of that rule (see exception: Edit spelling of the quality rule)
+* As a default, you shouldn’t modify the existing rule, which definition is at least “ready”. It is preferable to create a new version of that rule (see exception: [Edit spelling of the quality rule](#Edit-Spelling-of-the-Implemented-Quality-Rule)
 
 The versions are managed at two different levels:
 1) **The newest version of Excel sheet is always stored online**
 * After every modification, you should save Excel sheet to online in order to ensure that the newest version is achievable online. 
-  * The work can be unfinished when you commit changes (see Status of the Implementation). Every time you save the sheet, you should also upload it to online. 
+  * The work can be unfinished when you commit changes (see [Implementation status](#Implementation-status). Every time you save the sheet, you should also upload it to online. 
   * Report your changes to the commit message.
   * It is forbidden to keep and modify local version of the file without uploading it to online.
 2) **The newest versions of quality rules are stored into Excel file**
@@ -261,8 +261,10 @@ It is not possible to change spelling of quality rule without creating new versi
 
 Fields that affect functionality of the application: 
 * Error message
+
 Fields that doesn’t affect functionality of the application: 
 * Definition
+
 It is possible to make following changes without going through the theme: 
 * Fixing typos
 
@@ -275,7 +277,7 @@ Quality rules are always written with same format according to **RuleSpeak**-ins
 ## Usable key words for error messages and definitions
 * Always use negative expression in error messages to describe what is incorrect. Please use keywords is/are not or cannot be.
 * In definitions, please use keyword must.
-* Numeral values will be written according to English grammar. Integers and values smaller than ten will be expressed as a text. Value ranges are in a number format. 
+* Numeral values will be written according to English grammar. Integers and values smaller than ten will be expressed as a text. Value ranges are in a numerical format. 
 
 ## Error Concequences (Severity)
 
@@ -284,14 +286,14 @@ Severity level of quality rules can be either a warning or a rejection. The type
 GeoE3 Quality Software contains a simple model where consequences of errors are modelled in a following way:
 
 1) Rejective level quality rules reject a feature or the whole dataset if the it doesn’t meet specifications.  
-  * Consequence of rejective errors in testing environment of geospatial data suppliers: only single feature will be rejected. The feature doesn’t move into integration database and you can review it from the quality report. Other (flawless) features will either pass the GeoE3 Quality Software or cause warnings. 
-  * Consequence of rejective errors in productional environment: the whole dataset will be rejected if it contains at least one erroneous feature. That prevents the data for moving and keeps the database consistent. Also, topology stays coherent as it doesn’t get any missing values. You can see all rejections from the quality report afterwards. 
+    * Consequence of rejective errors in testing environment of geospatial data suppliers: only single feature will be rejected. The feature doesn’t move into integration database and you can review it from the quality report. Other (flawless) features will either pass the GeoE3 Quality Software or cause warnings. 
+    * Consequence of rejective errors in productional environment: the whole dataset will be rejected if it contains at least one erroneous feature. That prevents the data for moving and keeps the database consistent. Also, topology stays coherent as it doesn’t get any missing values. You can see all rejections from the quality report afterwards. 
 
 2) Warning level quality rules will clear erroneous attribute information of the feature in the case of single attribute information. The feature will move into the database and doesn’t affect processing other features. Warnings will be stored in the quality report. 
-  * Consequences are similar in both environments (testing and productional) at the moment.
+    * Consequences are similar in both environments (testing and productional) at the moment.
 
 3) Exception: Change detection radar
-  * The features with the same ID in input datasets, will be rejected before the processing. That means these features don’t move into the integration database. Also, they don’t appear in the quality report as GeoE3 Quality Software doesn’t process them. Instead of quality report, they appear in the text file named XXXXXX. In the case of ID duplicates, it is important to communicate with customers to ensure logical consistency.
+    * The features with the same ID in input datasets, will be rejected before the processing. That means these features don’t move into the integration database. Also, they don’t appear in the quality report as GeoE3 Quality Software doesn’t process them. Instead of quality report, they appear in the text file named XXXXXX. In the case of ID duplicates, it is important to communicate with customers to ensure logical consistency.
 
 **Note!** If error concequences doesn’t correspond to the theme, it is possible to develop more consequences for the errors. In that case, the product owners should agree additions.  
 
