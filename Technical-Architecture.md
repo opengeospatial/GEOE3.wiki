@@ -1,7 +1,7 @@
 GeoE3 Service Architecture
 
 This document describes the envisaged service architecture for the ecosystem of services being built in the GeoE3 (Geospatially Enabled Ecosystem for Europe) project. The architecture aims at a modular structure, relying on OGC API family of services. While data are provided from numerous distributed services, the client is provided with a single point of access. The service architecture is presented in Figure 1.
-
+![](https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Technical_architecture.png)
   
 Figure 1 Service architecture 
  
