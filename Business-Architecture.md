@@ -3,6 +3,7 @@ Business model and data governance for data integration
 
 There is a need to develop a business model for data integration needed when combining different national services. We will use the business model presented in the position paper Design Principles for Data Spaces  as a basis for our business model. This business model presents the view of European Union Data Governance Act and defines different roles how business model ie. soft infrastructure would be working between different Data Spaces. Figure 1 presents the business model of the data spaces.
 
+![](https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Business_model_of_data_spaces.png)
 
 
 Figure 1 Business model of Data Spaces
