@@ -298,7 +298,7 @@ GeoE3 Quality Software contains a simple model where consequences of errors are 
 
 **Note!** If the error concequence doesn’t correspond to the theme, it is possible to develop more consequences for the errors. In that case, the product owners should agree additions.  
 
-## Quality Rule Spellings According to its Theme
+## Quality Rule Spellings for Common Themes and Buildings
 <table style="width:100%">
 <tbody>
 <tr>
@@ -405,15 +405,6 @@ GeoE3 Quality Software contains a simple model where consequences of errors are 
 <td>The value of the attribute XXX must be in the allowed value domain:&nbsp;a, b, c, d</td>
 </tr>
 <tr>
-<td>Value domain</td>
-<td>Addresses</td>
-<td>SQL</td>
-<td>Discard</td>
-<td>Is value in the internal and/or external reference dataset?</td>
-<td>Address value is not in the municipality&rsquo;s road register.</td>
-<td>Address value must be in the municipality&rsquo;s road register.</td>
-</tr>
-<tr>
 <td>Value comparison</td>
 <td>All</td>
 <td>COMPARE</td>
@@ -443,15 +434,6 @@ GeoE3 Quality Software contains a simple model where consequences of errors are 
 <td>Is ID unique for all features during the execution?</td>
 <td>The attribute information XXX is not unique among all features in the dataset.</td>
 <td>The attribute information XXX must be unique among all features in the dataset.&nbsp;</td>
-</tr>
-<tr>
-<td>Uniqueness</td>
-<td>Addresses</td>
-<td>MATCHES</td>
-<td>Discard</td>
-<td>Does attribute information or geometry of features X1 and X2 match each other?</td>
-<td>Features with the same address point does not have identical attribute information or geometry.&nbsp;</td>
-<td>Features with the same address point must have identical attribute information or geometry.</td>
 </tr>
 <tr>
 <td>Geometry consistency</td>
@@ -488,60 +470,6 @@ GeoE3 Quality Software contains a simple model where consequences of errors are 
 <td>Is area at least thousand m&sup2;?</td>
 <td>The area of the geometry is not X m&sup2; at minimum.</td>
 <td>The area of the geometry must be at least X m&sup2;.</td>
-</tr>
-<tr>
-<td>Geometry shape</td>
-<td>Road segment</td>
-<td>GEOM_LENGTH</td>
-<td>Discard</td>
-<td>Is road segment at least two meters long?</td>
-<td>Feature line geometry is not X meters at minimum.&nbsp;</td>
-<td>Feature line geometry must be at least two meters long.&nbsp;</td>
-</tr>
-<tr>
-<td>Geometry shape</td>
-<td>Road segment</td>
-<td>VERTEX_COUNT</td>
-<td>Discard</td>
-<td>Does geometry contain at least X vertices?</td>
-<td>The number of vertices in geometry cannot be greater than X.</td>
-<td>The number of vertices in geometry must be greater than X.</td>
-</tr>
-<tr>
-<td>Geometry value consistency</td>
-<td>Road segment</td>
-<td>M_VALUE_ORDER</td>
-<td>Discard</td>
-<td>Are values in ascending order?</td>
-<td>M-values of the line geometry are not in ascending order.</td>
-<td>M-values of the line geometry must be in ascending order.</td>
-</tr>
-<tr>
-<td>Geometry value consistency</td>
-<td>Road segment</td>
-<td>M_VALUE_START</td>
-<td>Discard</td>
-<td>Is the first value zero?</td>
-<td>The first M-value of the line geometry cannot be zero.</td>
-<td>The first M-value of the line geometry must be zero.&nbsp;</td>
-</tr>
-<tr>
-<td>Geometry orientation</td>
-<td>Road segment</td>
-<td>&nbsp;</td>
-<td>Discard</td>
-<td>Does the start point locate in correct coordinates in relation to the endpoint?&nbsp;</td>
-<td>The start point of the line geometry is not further or as south as the endpoint.</td>
-<td>The start point of the line geometry must be further or as south as the endpoint.</td>
-</tr>
-<tr>
-<td>Geometry orientation</td>
-<td>Road segment</td>
-<td>COMPARE_ENDPOINTS</td>
-<td>Discard</td>
-<td>Does the start point locate in correct coordinates in relation to the endpoint?</td>
-<td>The start point of the line geometry is not further or as west as the endpoint and geometry is completely parallel to east-west direction.&nbsp;</td>
-<td>The start point of the line geometry must be further west if geometry is completely parallel to east-west direction.&nbsp;</td>
 </tr>
 <tr>
 <td>Geometry orientation</td>
