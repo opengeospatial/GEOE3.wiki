@@ -386,7 +386,7 @@ GeoE3 Quality Software contains a simple model where consequences of errors are 
 <td colspan="8">Domain Consistency</td>
 </tr>
 <tr>
-<td rowspan="5">"Adherence of values to the value domains or value range&rdquo;</td>
+<td rowspan="4">"Adherence of values to the value domains or value range&rdquo;</td>
 <td>Value range</td>
 <td>All</td>
 <td>RANGE</td>
@@ -426,7 +426,7 @@ GeoE3 Quality Software contains a simple model where consequences of errors are 
 <td colspan="8">Conceptual Consistency</td>
 </tr>
 <tr>
-<td rowspan="14">"adherence to rules of the conceptual schema"</td>
+<td rowspan="7">"adherence to rules of the conceptual schema"</td>
 <td>Uniqueness</td>
 <td>All</td>
 <td>UNIQUE</td>
