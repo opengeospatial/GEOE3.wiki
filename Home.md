@@ -6,7 +6,7 @@ This wiki covers:
 
 [Business Architecture](./Business-Architecture)
 
-[Techical Architecture](./Techical-Architecture)
+[Technical Architecture](./Technical-Architecture)
 
 [Data Quality Assurance](./Data-Quality-Assurance)
 
