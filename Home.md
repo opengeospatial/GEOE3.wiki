@@ -4,6 +4,10 @@ Geospatially Enabled Ecosystem for Europe, GeoE3, is a project co-financed by th
 
 This wiki covers:
 
+[Business Architecture](./Business-Architecture)
+
+[Techical Architecture](./Techical-Architecture)
+
 [Data Quality Assurance](./Data-Quality-Assurance)
 
 [Quality Rules](./Quality_Rules)
