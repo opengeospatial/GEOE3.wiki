@@ -1,8 +1,12 @@
 # Background
 
-This wiki page has been developed in the GeoE3 project for helping data producers, data suppliers, data integrators and data users to manage data quality using quality rules. This approach was originally developed in ESDIN project followed by ELF project. Quality rules then were further developed by the National Land Survey of Finland. The wiki is partially based on the book 'Modeling Guide for 3D Objects' produced by SIG3D Quality Working Group in 2014.
+This wiki page has been developed in the GeoE3 project for helping data producers, data suppliers, data integrators and data users to manage data quality using quality rules. This approach was originally developed in ESDIN project followed by ELF project. Quality rules then were further developed by the National Land Survey of Finland. The quality rules are partially based on the book 'Modeling Guide for 3D Objects' produced by SIG3D Quality Working Group in 2014.
 
-The goals of GeoE3 (Geospatially Enabled Ecosystem for Europe) -project are 1) to enhance accessibility and interoperability of the geospatial and other data, 2) to dynamically harmonize the geospatial data based on use cases and new APIs, and 3) to build an ecosystem based on national platforms. The project started October 2020 and will last 3 years. More info on the project [website](https://geoe3.eu/blog/) and [main wiki page](https://github.com/opengeospatial/GEOE3/wiki).
+The goals of GeoE3 (Geospatially Enabled Ecosystem for Europe) -project are 
+1) to enhance accessibility and interoperability of the geospatial and other data, 
+2) to dynamically harmonize the geospatial data based on use cases and new APIs, and 
+3) to build an ecosystem based on national platforms. 
+The project started October 2020 and will last 3 years. More info on the project [website](https://geoe3.eu/blog/) and [main wiki page](https://github.com/opengeospatial/GEOE3/wiki).
 
 This wiki includes operational processes, which support publishing actively used quality rules for customers/users and avoid controlling conflicts. 
 
@@ -13,7 +17,7 @@ This wiki page covers:
 * [Constructing quality rules and writing Structure](#Constructing-Quality-Rules-and-Writing-Structure)
 * [Quality rules publication process](#Publishing-Quality-Rules)
 
-Quality rules are based on general management of quality in data provider organization. GeoE3 approach on quality is part of the ETL process and is illustrated by the technical architecture.
+Quality rules are based on general management of quality in data provider organization. GeoE3 approach on quality is part of the ETL (Extract, Transform and Load) process and is illustrated by the service architecture.
 
 # Theoretical Background of Quality Rules
 
