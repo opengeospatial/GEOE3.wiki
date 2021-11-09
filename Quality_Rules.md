@@ -17,7 +17,7 @@ This wiki page covers:
 * [Constructing quality rules and writing Structure](#Constructing-Quality-Rules-and-Writing-Structure)
 * [Quality rules publication process](#Publishing-Quality-Rules)
 
-Quality rules are based on general management of quality in data provider organization. GeoE3 approach on quality is part of the ETL (Extract, Transform and Load) process and is illustrated by the service architecture.
+Quality rules are based on general management of quality in data provider organization. GeoE3 approach on quality is part of the ETL (Extract, Transform and Load) process and is illustrated by the [business architecture](#Business-architecture) and [service architecture](#Service-architecture).
 
 # Theoretical Background of Quality Rules
 
@@ -75,7 +75,7 @@ The quality rules are focused only on logical consistency component as they can 
 
 It should be noted that correctness errors may cause completeness errors. For example, if some attribute is missing, it is more like conceptual error than omission because the data set does not comply with its conceptual schema. 
 
-The rules can be applied automatically to data sets by using FME-scripts or some open source alternative. 
+The rules can be applied automatically to data sets by using an ETL-software (e.g. FME). 
 
 Source: ISO 19157 standard, ESDIN Quality Final Report
 
@@ -87,28 +87,28 @@ Quality management is a fundamental part of all phases of the data life cycle. A
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/DQM_process%26roles.jpg" alt="DQ Evaluation process flow chart" width="60%">
 
 1. **Quality planning**<br><br>
-Data integrator and other stakeholders define quality requirements, -promises, and -rules for the data. Quality requirements are for supplier and quality promises are for customers. Quality requirements are always stricter than promises. 
+Data integrator/Data Producer and customers define quality requirements, -promises, and -rules for the data. Quality requirements are for producers and quality promises are for customers. Quality requirements are always stricter than promises. 
 
 2. **Quality control**<br><br>
 Quality control is a part of quality management process, which focus on fulfilling the pre-defined quality requirements.<br><br>
-Data integrator creates and publish conceptual models and related instructions for gathering and constructing the material. Other tasks include e.g. maintenance of web pages and other supportive functions related to quality rules.
-Quality control of the data supplier is the basic work within the organization, like education and acquisition of needed software. 
+Data integrator/Data producer producues the data according to data specifications and checks the quality using the quality rules.  Quality control may also take in place in data publishing process or in data integration process.
+Quality control of the data producer is the basic work within the organization, like education and acquisition of needed software. 
 
 3. **Quality assurance**<br><br>
-Quality assurance is a part of quality management, which focus on ensuring that quality requirements are achieved. This is basic quality work, which is based on commonly agreed methods and responsibilities. For example, audits or quality tests can be part of quality assurance.
+Quality assurance is a part of quality management, which focus on ensuring that quality requirements are achieved. This is basic quality work, which is based on commonly agreed methods and responsibilities. For example, audits or quality tests can be part of quality assurance. Quality assurance can be performend by data producer, data integrator and/or customer.
 
 4. **Quality improvement**<br><br>
 Quality improvement is a continuous process which happens with the help of the data improvement report.<br><br> 
-If the data does not meet the commonly agreed quality specifications, the data producer will rectify and improve the data at source, and then re-initiate the quality evaluation process. The alternative option is to update and fix the data during the evaluation process. That may be faster approach, especially if it is possible to do automatically.<br><br>
+If the data does not meet the commonly agreed quality specifications, the data producer will rectify and improve the data at source, and then re-initiate the quality evaluation process. The alternative option is to update and fix the data during the assurance process. That may be faster approach, especially if it is possible to do automatically.<br><br>
 Note: sometimes it is better to publish imperfect data to end user than wait for improvements. It is important to inform end user about data quality in both cases. Also, the quality metadata report can be given to data producer to contribute and assist the future releases of data.
 
 **Conclusion table**
 | | Quality planning | Quality control | Quality assurance | Quality improvement |
 |:---|:---|:---|:---|:---|
-| Data producer | |Training, personnel resources and quality management system of the organization|Test completeness, and positional and thematic accuracy|Fix errors at source based on quality reports|
-| Data supplier |  |  |Test completeness, and positional and thematic accuracy|  |
-| Data integrator |Define quality specifications: <ul><li>Measures and goals</li><li>Quality Rules</li><li>Comments</li></ul>|Define conceptual models and create instructions for gathering the material|Test logical consistency and produce quality reports by using automatized quality software. Possible audit processing|Fix errors if it is possible to do automatically using quality software|
-| End user |Comment on quality specifications based on use case|  |  |Give feedback about quality, if necessary|
+| Data producer |Define quality specifications |Training, personnel resources and quality management system of the organization, check quality using quality rules|Test completeness, and positional and thematic accuracy|Fix errors at source based on quality reports, Provision of quality report/metadata|
+| Data service provider |  | check quality using quality rules ||  provision of quality report/metadata|
+| Data integrator |Define quality specifications|check quality using quality rules| Possible quality audit|Fix errors if it is possible to do automatically using quality software, provision of quality report/metadata|
+| Customer |Feedback on quality specifications |check quality using quality rules|possible quality audit  |Give feedback about quality, if necessary|
 
 Alternative image:
 
@@ -118,7 +118,7 @@ Source: ESDIN Quality Final Report  
 
 # Overview and Main Principles of the Quality Rules Process
 
-The main idea of the process is to ensure that an automated quality evaluation process can be utilized in original data supplier organization, data integrator process (ETL) or in a data user organization. An automated quality evaluation process uses quality rules, which are provided in an Excel spreadsheet. In addition, this process guarantees that customer will always get the latest version of spreadsheet containing quality rules corresponding to application implementation.
+The main idea of the process is to ensure that an automated quality evaluation process can be utilized in original data producer organization, data supplier, data integrator process (ETL) or in a data consumer organization. An automated quality evaluation process uses quality rules, which are provided in an Excel spreadsheet. In addition, this process guarantees that customer will always get the latest version of spreadsheet containing quality rules corresponding to application implementation.
 
 Quality rules check logical consistency of the dataset i.e. dataset should comply with the given rules. 
 * Does feature meets the criteria in relation to the data model? 
