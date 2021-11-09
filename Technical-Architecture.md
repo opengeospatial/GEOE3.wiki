@@ -124,7 +124,7 @@ Provided data: 	TBD
 Standard: 	DATEXII 
  
  
-![](https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Technical_architecture.png)
+![](https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Technical_architecture_v1.png)
 
 
 2.11.	Pictures
