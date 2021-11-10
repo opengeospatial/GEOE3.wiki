@@ -17,7 +17,7 @@ This wiki page covers:
 * [Constructing quality rules and writing Structure](#Constructing-Quality-Rules-and-Writing-Structure)
 * [Quality rules publication process](#Publishing-Quality-Rules)
 
-Quality rules are based on general management of quality in data provider organization. GeoE3 approach on quality is part of the ETL (Extract, Transform and Load) process and is illustrated by the [business architecture](#Business-architecture) and [service architecture](#Service-architecture).
+Quality rules are based on general management of quality in data provider organization. GeoE3 approach on quality is part of the ETL (Extract, Transform and Load) process and is illustrated by the [business architecture](#Business-Architecture) and [service architecture](#Service-Architecture).
 
 # Theoretical Background of Quality Rules
 
@@ -25,7 +25,7 @@ Quality rules are based on general management of quality in data provider organi
 
 There are several definitions for data quality depending on perspective, use cases, roles or life-cycle phase. For example, data suppliers compare data set to its conceptual model and criteria, whereas end-user compare data to its use case and usability. Data has high quality, if its user say so. 
 
-According to the ISO 19157 standard, the quality of geospatial data can be assessed with the help of the data quality information model. In addition of metadata quality, the model consists of five components,which every has a few quality elements: 1) Completeness, 2) Positional accuracy, 3) Thematic quality, 4) Temporal quality and 5) Logical consistency
+According to the ISO 19157 standard, the quality of geospatial data can be assessed with the help of the data quality information model. In addition of metadata quality, the model consists of five quality components: 1) Completeness, 2) Positional accuracy, 3) Thematic quality, 4) Temporal quality and 5) Logical consistency. Each of them has a few quality elements, like omission and commission. 
 
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Quality_Elements.jpg" alt="Quality elements and their hierarchy" width="60%">
 
@@ -84,7 +84,7 @@ Source: ISO 19157 standard, ESDIN Quality Final Report
 
 Quality management is a fundamental part of all phases of the data life cycle. According to ESDIN, data quality evaluation process has four main phases:
 
-<img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/DQM_process%26roles.jpg" alt="DQ Evaluation process flow chart" width="60%">
+<img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/DQM_ProcessAndRoles.jpg" alt="DQ Evaluation process flow chart" width="60%">
 
 1. **Quality planning**<br><br>
 Data integrator/Data Producer and customers define quality requirements, -promises, and -rules for the data. Quality requirements are for producers and quality promises are for customers. Quality requirements are always stricter than promises. 
@@ -109,10 +109,6 @@ Note: sometimes it is better to publish imperfect data to end user than wait for
 | Data service provider |  | check quality using quality rules ||  provision of quality report/metadata|
 | Data integrator |Define quality specifications|check quality using quality rules| Possible quality audit|Fix errors if it is possible to do automatically using quality software, provision of quality report/metadata|
 | Customer |Feedback on quality specifications |check quality using quality rules|possible quality audit  |Give feedback about quality, if necessary|
-
-Alternative image:
-
-<img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/DQM_Process_alt2.jpg" alt="ALTERNATIVE DQ Evaluation process flow chart" width="60%">
 
 Source: ESDIN Quality Final Report  
 
@@ -302,257 +298,11 @@ GeoE3 Quality Software contains a simple model where consequences of errors are 
 
 **Note!** If the error concequence doesn’t correspond to the theme, it is possible to develop more consequences for the errors. In that case, the product owners should agree additions.  
 
-## Quality Rule Spellings for Common Themes and Buildings
-<table style="width:100%">
-<tbody>
-<tr>
-<td>QUALITY FACTOR ELEMENT</td>
-<td>RULE TYPE</td>
-<td>Example theme or target category</td>
-<td>IN DATABASE (subtype)</td>
-<td>Severity level of example question</td>
-<td>DESCRIPTIVE QUESTION</td>
-<td>EXAMPLE ERROR MESSAGE</td>
-<td>EXAMPLE DEFINITION</td>
-</tr>
-<tr>
-<td colspan="8">Format Consistency</td>
-</tr>
-<tr>
-<td rowspan="4">"degree to which data are stored in accordance with the physical structure of the dataset" (ISO 19157)</td>
-<td>Data type</td>
-<td>All</td>
-<td>TYPE</td>
-<td>Note</td>
-<td>Does the attribute information X have data type Y?&nbsp;</td>
-<td>Data type of the attribute XXX is not YYY.</td>
-<td>Data type of the attribute information XXX must be YYY.</td>
-</tr>
-<tr>
-<td>Association</td>
-<td>All</td>
-<td>COMPOSITE</td>
-<td>Note</td>
-<td>Does one or the other attribute information have a value X?&nbsp;</td>
-<td>Both XXX and YYY attributes cannot be empty at the same time.</td>
-<td>At least one of the attribute information X or Y must have a value based on data model.</td>
-</tr>
-<tr>
-<td>String length</td>
-<td>All</td>
-<td>CHAR_LENGTH</td>
-<td>Note</td>
-<td>Does the string Y have not more than N characters?&nbsp;</td>
-<td>The length of the XXX attribute is not maximum/minimum/exactly N characters. <br /><br />OR <br /><br />The length of the XXX attribute string is not 1-5 characters. &nbsp;</td>
-<td>The length of the attribute string XXX must be maximum/minimum/exactly N characters.&nbsp;</td>
-</tr>
-<tr>
-<td>Geometry type</td>
-<td>All</td>
-<td>GEOM_TYPE</td>
-<td>Discard</td>
-<td>Does geometry X have type Y?</td>
-<td>The geometry type cannot be a point.</td>
-<td>The geometry type must be a point.</td>
-</tr>
-<tr>
-<td colspan="8">Completeness omission</td>
-</tr>
-<tr>
-<td rowspan="3">"Data has missing information that should be included according to its definition"</td>
-<td>Missing attribute information</td>
-<td>Buildings and structures</td>
-<td>NOT_NULL</td>
-<td>Note</td>
-<td>Is field empty or NULL?</td>
-<td>The value of the attribute information XXX cannot be empty.&nbsp;</td>
-<td>The attribute information XXX must have a value based on data model.&nbsp;</td>
-</tr>
-<tr>
-<td>Missing attribute information</td>
-<td>All</td>
-<td>NOT_NULL</td>
-<td>Note</td>
-<td>Is the field empty or NULL?</td>
-<td>The value of the attribute information XXX cannot be empty.&nbsp;</td>
-<td>The attribute information XXX must have value based on data model.&nbsp;</td>
-</tr>
-<tr>
-<td>Missing geometry information</td>
-<td>All</td>
-<td>EMPTY_GEOM</td>
-<td>Discard</td>
-<td>Does the feature have geometry?</td>
-<td>Geometry cannot be empty.</td>
-<td>The feature must have a geometry.</td>
-</tr>
-<tr>
-<td colspan="8">Domain Consistency</td>
-</tr>
-<tr>
-<td rowspan="4">"Adherence of values to the value domains or value range&rdquo;</td>
-<td>Value range</td>
-<td>All</td>
-<td>RANGE</td>
-<td>Note</td>
-<td>Is the value between A&hellip;N?</td>
-<td>The value of the attribute XXX is not in allowed range (A-N)?&nbsp;</td>
-<td>The value of the attribute XXX must be in the allowed range (A-N)</td>
-</tr>
-<tr>
-<td>Value domain</td>
-<td>All</td>
-<td>IN</td>
-<td>Note</td>
-<td>Is the value in the list A, B, C, D?</td>
-<td>The value of the attribute XXX is not in allowed value domain: a, b, c, d</td>
-<td>The value of the attribute XXX must be in the allowed value domain:&nbsp;a, b, c, d</td>
-</tr>
-<tr>
-<td>Value comparison</td>
-<td>All</td>
-<td>COMPARE</td>
-<td>Note</td>
-<td>Is value X smaller than value Y?</td>
-<td>The attribute value XXX is not greater than attribute value YYY.</td>
-<td>The attribute value XXX must be greater than attribute value YYY.</td>
-</tr>
-<tr>
-<td>String</td>
-<td>All</td>
-<td>REGEX</td>
-<td>Discard</td>
-<td>Is character of the text X?</td>
-<td>The first character of the attribute value XXX is not allowed.</td>
-<td>The first character of the attribute XXX must be numerical (&ldquo;allowed characters&rdquo;).</td>
-</tr>
-<tr>
-<td colspan="8">Conceptual Consistency</td>
-</tr>
-<tr>
-<td rowspan="7">"adherence to rules of the conceptual schema"</td>
-<td>Uniqueness</td>
-<td>All</td>
-<td>UNIQUE</td>
-<td>Discard</td>
-<td>Is ID unique for all features during the execution?</td>
-<td>The attribute information XXX is not unique among all features in the dataset.</td>
-<td>The attribute information XXX must be unique among all features in the dataset.&nbsp;</td>
-</tr>
-<tr>
-<td>Geometry consistency</td>
-<td>All</td>
-<td>GEOM</td>
-<td>Discard</td>
-<td>Does the feature X correspond to principles of the OGC Simple Feature?</td>
-<td>Geometry cannot intersect to itself or contain duplicate points.&nbsp;</td>
-<td>The feature must follow the standard of OGC Simple Feature:<br />- Geometry cannot intersect to itself<br />- Geometry cannot contain duplicate points</td>
-</tr>
-<tr>
-<td>Geometry consistency</td>
-<td>All</td>
-<td>SPIKE</td>
-<td>Discard</td>
-<td>Is the angle between lines of the feature outer bounds greater than the spike threshold?&nbsp;</td>
-<td>The outer bound of the feature cannot contain spikes i.e. the angle between lines cannot be smaller than X degrees.</td>
-<td>The angle between lines of the feature outer bounds must be greater than X degrees.&nbsp;</td>
-</tr>
-<tr>
-<td>Geometry consistency</td>
-<td>Building</td>
-<td>3D_GEOM</td>
-<td>Discard</td>
-<td>&nbsp;</td>
-<td>3D-geometry cannot be divided into several parts due to cavity.</td>
-<td>3D geometry must be coherent.</td>
-</tr>
-<tr>
-<td>Geometry shape</td>
-<td>All</td>
-<td>GEOM_AREA</td>
-<td>Discard</td>
-<td>Is area at least thousand m&sup2;?</td>
-<td>The area of the geometry is not X m&sup2; at minimum.</td>
-<td>The area of the geometry must be at least X m&sup2;.</td>
-</tr>
-<tr>
-<td>Geometry orientation</td>
-<td>Building</td>
-<td>3D_SEM_NORMAL_ORIENTATION</td>
-<td>Discard</td>
-<td>&nbsp;</td>
-<td>The normal of the floor cannot be downwardly oriented.</td>
-<td>The normal of the floor must be downwardly oriented.</td>
-</tr>
-<tr>
-<td>Geometry orientation</td>
-<td>Building</td>
-<td>3D_SEM_COUNT</td>
-<td>Discard</td>
-<td>&nbsp;</td>
-<td>None face of 3D building geometry is defined as a roof.</td>
-<td>At least one face of a 3D building geometry must be defined as a roof.&nbsp;</td>
-</tr>
-<tr>
-<td colspan="8">Topological Consistency</td>
-</tr>
-<tr>
-<td rowspan="6">"correctness of the explicitly encoded topological characteristics of a dataset"</td>
-<td>Geometry overlapping</td>
-<td>All</td>
-<td>OVERLAPS</td>
-<td>Discard</td>
-<td>Is feature X overlapping with another feature?&nbsp;</td>
-<td>The geometry of two or more features cannot overlap. <br /><br />OR<br /><br />The geometry of two or more features cannot overlap more than 5 % of their areas.</td>
-<td>The geometry of features must be separate or adjacent in relation to each other. <br /><br />OR<br /><br />Overlapping area of two features must be smaller than 5 % of their areas.&nbsp;</td>
-</tr>
-<tr>
-<td>Geometry overlapping</td>
-<td>All</td>
-<td>OVERLAPS?</td>
-<td>?</td>
-<td>Does feature have to be overlapping some other target class or geometry?&nbsp;</td>
-<td>Geometry cannot overlap any else than certain features: a, b, c, d</td>
-<td>Geometry must overlap with following feature classes: a, b, c, d</td>
-</tr>
-<tr>
-<td>Geometry overlapping</td>
-<td>All</td>
-<td>OVERLAPS?</td>
-<td>?</td>
-<td>Can feature overlap only certain target categories?</td>
-<td>Geometry cannot overlap any else than certain target categories: a, b, c, d</td>
-<td>Geometry must overlap only certain target categories: a, b, c, d</td>
-</tr>
-<tr>
-<td>Geometry within</td>
-<td>All</td>
-<td>WITHIN</td>
-<td>Discard</td>
-<td>Is the feature inside a certain area or within a certain distance?</td>
-<td>Feature XXX cannot be outside of area YYY.&nbsp;</td>
-<td>Feature XXX must be inside area YYY.&nbsp;</td>
-</tr>
-<tr>
-<td>Distance between geometries</td>
-<td>Building</td>
-<td>&nbsp;DISTANCE</td>
-<td>Discard</td>
-<td>Is the feature within x distance of another feature?</td>
-<td>Part of the building geometry cannot be further than X meters from another part of building geometry that belongs to the same building.</td>
-<td>Part of the building geometry must be closer than X meters from another part of building geometry that belongs to the same building.&nbsp;</td>
-</tr>
-<tr>
-<td>Vertical distance between geometries</td>
-<td>Building</td>
-<td>3D_SEM_COMPARE_HEIGHTS</td>
-<td>Discard</td>
-<td>&nbsp;</td>
-<td>The maximum height of the floor cannot be smaller than maximum height of the roof.</td>
-<td>The maximum height of the floor must be smaller than maximum height of the roof.</td>
-</tr>
-</tbody>
-</table>
+# Quality Rules Excel Sheet
+You can find the current version of the quality rules [here](https://github.com/opengeospatial/GEOE3). 
+
+## How to read Excel sheet?
+Info coming soon...
 
 # Publishing Quality Rules
 The quality rules will always be published at the same time, when the new application version is published. The end-user should have access to the document that defines the newest version of the quality rules corresponding to the database. That report will benefit end-users by helping them to respond and investigate the defined quality specification. It is important to describe quality of the assured data. 
