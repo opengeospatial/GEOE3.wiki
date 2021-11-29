@@ -1,6 +1,6 @@
 # Background
 
-This wiki page has been developed in the GeoE3 project for helping data producers, data suppliers, data integrators and data users to manage data quality using quality rules. This approach was originally developed in ESDIN project followed by ELF project. Quality rules then were further developed by the National Land Survey of Finland. The quality rules are partially based on the book 'Modeling Guide for 3D Objects' produced by SIG3D Quality Working Group in 2014.
+This wiki page has been developed in the GeoE3 project for helping data producers, data suppliers, data integrators and data users to manage data quality using quality rules. This approach was originally developed in ESDIN project followed by ELF project. Quality rules then were further developed by the National Land Survey of Finland. The quality rules are partially based on the OGC CityGML Conceptual Model and Encoding Standard, and the book 'Modeling Guide for 3D Objects' produced by SIG3D Quality Working Group in 2014, and 
 
 The goals of GeoE3 (Geospatially Enabled Ecosystem for Europe) -project are 
 1) to enhance accessibility and interoperability of the geospatial and other data, 
@@ -77,9 +77,6 @@ It should be noted that correctness errors may cause completeness errors. For ex
 
 The rules can be applied automatically to data sets by using an ETL-software (e.g. FME). 
 
-Source: ISO 19157 standard, ESDIN Quality Final Report
-
-
 ## Data Quality Evaluation Process and Roles
 
 Quality management is a fundamental part of all phases of the data life cycle. According to ESDIN, data quality evaluation process has four main phases:
@@ -148,7 +145,7 @@ Main steps of the process:
 |Concept|Definitions|
 |:---|:---|
 |**Excel sheet of quality rules**|Excel file that contains definitions of quality rules. It is stored in the GitHub to ensure that newest version is always achievable for every user. It is forbidden to keep local copy of the file and modify it over time without saving newest version to online after every edit session. <br><br>Common rules are stored into one Excel file. The rules will be gathered into one Excel file for customer publication.|
-|**Implementation status**|Implementation status is a value domain representing implementation phase and life cycle. (See [Implementation status](#Implementation-status)|
+|**Implementation status**|Implementation status is a value domain representing implementation phase and life cycle. (See [Implementation status](#Implementation-status))|
 |**Version**|Quality rule version. Version number increases every time when quality rule is modified in quality software. See more details from Excel file|
 |**Quality rule ID**|Quality rule ID is an identification value that identifies the present version.|
 |**Severity level**|Severity level can be either FAIL, NOTE or ? depending on how the quality software will process the feature. If severity level is FAIL, quality software will discard feature if it does not apply with the rule.|
