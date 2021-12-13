@@ -170,7 +170,7 @@ You can set the status of implementation by using drop-down menus in Excel or ty
 Principles:
 * If you are editing the spreadsheet, you always must commit changes to online when you finish editing (e.g. after workday), so the risk of conflicts is minimized. 
 * Communication about the requirements of the rule is recommendable with the data producer(s). 
-* As a default, you shouldn’t modify the existing rule, which definition is at least “ready”. It is preferable to create a new version of that rule (see exception: [Edit spelling of the quality rule](#Edit-Spelling-of-the-Implemented-Quality-Rule)
+* As a default, you shouldn’t modify the existing rule, which status is at least "definition ready”. It is preferable to create a new version of that rule (see exception: [Edit spelling of the quality rule](#Edit-Spelling-of-the-Implemented-Quality-Rule)
 
 The versions are managed at two different levels:
 1) **The newest version of Excel sheet is always stored online**
@@ -193,9 +193,10 @@ The versions are managed at two different levels:
 If there are not already implemented rule, it is possible to create a new one. <br><br>
 New quality rule will be always written on a new row in Excel. The row contains all the necessity information about the rule:
 * The rule gets unique ID value and name
-* How the rule is implemented into quality software (E.g. name of the transformer or the function)
+* How the rule is implemented into quality software (E.g. name of the transformer or the function in FME)
 * Definition and error message are written according to RuleSpeak-practicalities 
 * Severity level
+* Implementation status
 * Version number to indicate if the rule has modified
 
 Simple flowchart:
@@ -234,10 +235,10 @@ Changing the rule under implementation can be necessary if there are need for ch
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/C4_Change_or_delete_the_rule_under_implementation.jpg" alt="Change or delete the rule - flowchart" width="60%">
 
 ## Disable the Quality Rule
-It is possible to disable quality rule temporarily. That might happen if there is need to collect new attribute information, or if coverage is not sufficient, for example. 
+It is possible to disable quality rule temporarily. That might happen if there is need to collect new attribute information, or if the coverage is not sufficient, for example. 
 
 * Consider demand with product owner
-* Product owner prioritize implementation
+* Product owner prioritize the disabling
 
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/C5_Disable.jpg" alt="Disable rule - flowchart" width="60%">
 
@@ -258,11 +259,13 @@ If there are no use for the quality rules anymore, the rules can be deleted. If 
 ## Edit Spelling of the Implemented Quality Rule
 It is not possible to change spelling of quality rule without creating new version, if it affects to the functionality of the application. 
 
-Fields that might affect functionality of the application: 
-* Error message
+Fields that must correspond to the functionality of the application: 
+* Severity level
+* Rule name
 
 Fields that doesn’t affect functionality of the application: 
 * Definition
+* Error message
 
 It is possible to make following changes without going through the theme: 
 * Fixing typos
