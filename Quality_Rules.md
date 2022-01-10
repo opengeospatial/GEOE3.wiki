@@ -8,7 +8,7 @@ The goals of GeoE3 (Geospatially Enabled Ecosystem for Europe) -project are
 3) to build an ecosystem based on national platforms. 
 The project started October 2020 and will last 3 years. More info on the project [website](https://geoe3.eu/blog/) and [main wiki page](https://github.com/opengeospatial/GEOE3/wiki).
 
-This wiki includes operational processes, which support publishing actively used quality rules for customers/users and avoid controlling conflicts. 
+This wiki includes operational processes, which support publishing actively used quality rules for customers/users and avoid controlling conflicts. This wiki does not include instruction for using GeoE3 Quality Software.
 
 This wiki page covers: 
 * [Theoretical background of quality rules](#Theoretical-Background-of-Quality-Rules)
@@ -111,7 +111,7 @@ Source: ESDIN Quality Final Report  
 
 # Overview and Main Principles of the Quality Rules Process
 
-The main idea of the process is to ensure that an automated quality evaluation process can be utilized in original data producer organization, data supplier, data integrator process (ETL) or in a data consumer organization. An automated quality evaluation process uses quality rules, which are provided in an Excel spreadsheet located in this GitHub repository. In addition, this process guarantees that customer will always get the latest version of spreadsheet containing quality rules corresponding to application implementation.
+The main idea of the process is to ensure that an automated quality evaluation process can be utilized in original data producer organization, data supplier, data integrator process (ETL) or in a data consumer organization. An automated quality evaluation process uses quality rules, which are provided in an Excel spreadsheet located in this GitHub repository. In addition, this process guarantees that customer will always get the latest version of spreadsheet containing quality rules corresponding to GeoE3 Quality Software.
 
 Quality rules check completeness and logical consistency of the dataset i.e. dataset should comply with the given rules. 
 * Does feature meets the criteria in relation to the data model? 
@@ -119,6 +119,53 @@ Quality rules check completeness and logical consistency of the dataset i.e. dat
 * Does feature attribute information meets the criteria?
 * Does feature meets the criteria in relation to connectivity between other features? 
 
+## Controlling Quality Rules in a Spreadsheet
+### Definitions
+|Concept|Definitions|
+|:---|:---|
+|**Excel sheet of quality rules**|Excel file that contains definitions of the quality rules. It is stored in the GitHub to ensure that newest version is always achievable for every user. It is forbidden to keep local copy of the file and modify it over time without saving newest version to online after every edit session.|
+|**Implementation status**|Implementation status is a value domain representing implementation phase and life cycle. See [Implementation status](#Implementation-status).|
+|**Version**|Quality rule version. Version number increases every time when quality rule is modified in quality software. See [Version control](#version-control)|
+|**Quality rule ID**|Quality rule ID is an identification value that identifies the present version.|
+|**Severity level**|Severity level can be either FAIL, FAIL/FIXED, NOTE or ? depending on how the quality software will process the feature. If severity level is FAIL, quality software will discard feature if it does not apply with the rule. See [Severity levels](#error-concequences-severity).|
+|**GeoE3 quality software**|Example program that applies quality rules automatically for to the data sets. Property of NLS-FI.|
+|**Integration database**|Database that contains different types of data sets from several sources and/or authors.|
+
+### Implementation status
+
+You can set the status of implementation by using drop-down menus in Excel or typing the status directly into the cell. Excel will allow only the pre-defined names. 
+
+|Status|Definition|
+|:---|:---|
+|**Draft**|The development team or a theme can create new rules, which will automatically belongs to the draft phase at first. You can freely modify draft rules without creating a new version. The rules in the draft phase will be defined for the possible implementation.|
+|**Definition ready**|When the draft is complete, the status of implementation changes. The rule to be accepted for the definition is placed in the ’definition ready’ state for waiting for a review of the other stakeholders.|
+|**In the work queue**|If the rule and its definition are commonly accepted by all stakeholders, the rule will be set into ’in the work queue’ state. In this case, the product owner will prioritize the rule and it will move further into the ’under implementation’ category.| 
+|**Under implementation**|The status will change into ’Under implementation’ when the rule moves into the development period.|
+|**Implemented**|The rule is implemented on the application and it will be published to the users together with the next application version.|
+|**Deletion**|Implemented rule or some version of it will be completely removed from the quality software. The corresponding row in Excel will remain but the status will change to ’Deletion’. Also, removable rules will move into the ’deleted rules’ tab in Excel.|
+|**Disabled**|Implemented rule is disabled and GeoE3 Quality Software doesn’t check the rule. Its application implementation is not removed, which means you can easily reactivate the rule.|
+
+### Version Control
+Principles:
+* If you are editing the spreadsheet, you always must commit changes to online when you finish editing (e.g. after workday), so the risk of conflicts is minimized. 
+* Communication about the rule criteria is recommendable with the data producer(s). 
+* As a default, you shouldn’t modify the existing rule, which status is at least "definition ready”. It is preferable to create a new version of that rule (see exception: [Edit spelling of the quality rule](#Edit-Spelling-of-the-Implemented-Quality-Rule)
+* Note: The Excel sheet must correspond with the application implementation
+
+The versions are managed at two different levels:
+1) **The newest version of the Excel sheet is always stored online**
+  * After every modification, you should save Excel sheet to online in order to ensure that the newest version is achievable online. 
+    * The work can be unfinished when you commit changes (see [Implementation status](#Implementation-status)). Every time you save the sheet, you should also upload it to online. 
+    * Report your changes to the commit message.
+    * It is forbidden to keep and modify local version of the file without uploading it to online.
+2) **The newest versions of quality rules are stored into Excel file**
+  * Creating a new quality rule or editing existing rule starts always on a new row. 
+    * Every new rule has unique identifier and a name.
+    * When existing rule is modified, version number will increase.
+  * Never delete any rules from Excel
+
+
+# Scenario Flowcharts
 ## Process overview
 
 Main steps of the process:
@@ -139,54 +186,6 @@ Main steps of the process:
 5. [Re-enable quality rule](#Re-enable-the-Quality-Rule)
 6. [Delete implemented quality rule](#Delete-Implemented-Quality-Rule)
 7. [Edit spelling of implemented quality rule](#Edit-Spelling-of-the-Implemented-Quality-Rule)
-
-## Controlling Quality Rules in a Spreadsheet
-### Definitions
-|Concept|Definitions|
-|:---|:---|
-|**Excel sheet of quality rules**|Excel file that contains definitions of quality rules. It is stored in the GitHub to ensure that newest version is always achievable for every user. It is forbidden to keep local copy of the file and modify it over time without saving newest version to online after every edit session. <br><br>Common rules are stored into one Excel file. The rules will be gathered into one Excel file for customer publication.|
-|**Implementation status**|Implementation status is a value domain representing implementation phase and life cycle. (See [Implementation status](#Implementation-status))|
-|**Version**|Quality rule version. Version number increases every time when quality rule is modified in quality software. See more details from Excel file|
-|**Quality rule ID**|Quality rule ID is an identification value that identifies the present version.|
-|**Severity level**|Severity level can be either FAIL, NOTE or ? depending on how the quality software will process the feature. If severity level is FAIL, quality software will discard feature if it does not apply with the rule.|
-|**GeoE3 quality software**|Example program that applies quality rules automatically for to the data sets. Property of NLS-FI.|
-|**Integration database**|Database that contains different types of data sets from several sources and/or authors.|
-
-### Implementation status
-
-You can set the status of implementation by using drop-down menus in Excel or typing the status directly into the cell. Excel will allow only the pre-defined names. 
-
-|Status|Definition|
-|:---|:---|
-|**Draft**|The development team or a theme can create new rules, which will automatically belongs to the draft phase at first. You can freely modify draft rules without creating a new version. The rules that are in the draft phase will be defined for the possible implementation.|
-|**Definition ready**|When the draft is complete, the status of implementation changes. The rule to be accepted for the definition is placed in the ’definition ready’ state for waiting for a review of the other stakeholders.|
-|**In the work queue**|If the rule and its definition are commonly accepted by all stakeholders, the rule will be set into ’in the work queue’ state. In this case, the product owner will prioritize the rule and it will move further into the ’under implementation’ category.| 
-|**Under implementation**|The status will change into ’Under implementation’ when the rule moves into the development period.|
-|**Implemented**|The rule is implemented on the application and it will be published to the users together with the next application version.|
-|**Deletion**|Implemented rule or some version of it will be completely removed from the quality software. The corresponding row in Excel will remain but the status will change to ’Deletion’. Also, removable rules will move into the ’deleted rules’ tab in Excel.|
-|**Disabled**|Implemented rule is disabled and GeoE3 Quality Software doesn’t check the rule. Its application implementation is not removed, which means you can easily reactivate the rule.|
-
-### Version Control
-Principles:
-* If you are editing the spreadsheet, you always must commit changes to online when you finish editing (e.g. after workday), so the risk of conflicts is minimized. 
-* Communication about the requirements of the rule is recommendable with the data producer(s). 
-* As a default, you shouldn’t modify the existing rule, which status is at least "definition ready”. It is preferable to create a new version of that rule (see exception: [Edit spelling of the quality rule](#Edit-Spelling-of-the-Implemented-Quality-Rule)
-
-The versions are managed at two different levels:
-1) **The newest version of Excel sheet is always stored online**
-  * After every modification, you should save Excel sheet to online in order to ensure that the newest version is achievable online. 
-    * The work can be unfinished when you commit changes (see [Implementation status](#Implementation-status)). Every time you save the sheet, you should also upload it to online. 
-    * Report your changes to the commit message.
-    * It is forbidden to keep and modify local version of the file without uploading it to online.
-2) **The newest versions of quality rules are stored into Excel file**
-  * Creating a new quality rule or editing existing rule starts always on a new row. 
-    * Every new rule has unique identifier and a name.
-    * When existing rule is modified, version number will increase.
-  * Never delete any rules from Excel
-
-
-
-# Scenario Flowcharts
 
 ## Create New Quality Rule
 
@@ -227,7 +226,7 @@ Detailed flowchart:
 
 
 ## Change or Delete the Rule under Implementation (Unpublished Rule)
-Changing the rule under implementation can be necessary if there are need for changes, and the new quality rule or the new version of it has been moved into implementation phase
+Changing the rule during the implementation can be necessary if there are need for changes, and the new quality rule or the new version has been moved into implementation phase
 
 * Consider demand with the product owner
 * The product owner submits changes to the team for implementation
@@ -235,7 +234,7 @@ Changing the rule under implementation can be necessary if there are need for ch
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/C4_Change_or_delete_the_rule_under_implementation.jpg" alt="Change or delete the rule - flowchart" width="60%">
 
 ## Disable the Quality Rule
-It is possible to disable quality rule temporarily. That might happen if there is need to collect new attribute information, or if the coverage is not sufficient, for example. 
+It is possible to disable quality rule temporarily. That might happen if there is need to collect new attribute information, or if the rule is not relevant for the certain dataset, for example. 
 
 * Consider demand with product owner
 * Product owner prioritize the disabling
@@ -257,18 +256,27 @@ If there are no use for the quality rules anymore, the rules can be deleted. If 
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/C6_Deletion.jpg" alt="Delete the rule - flowchart" width="60%">
 
 ## Edit Spelling of the Implemented Quality Rule
-It is not possible to change spelling of quality rule without creating new version, if it affects to the functionality of the application. 
+It is not possible to change defition of quality rule without creating new version, if it affects to the functionality of the application. 
 
 Fields that must correspond to the functionality of the application: 
 * Severity level
 * Rule name
+* Rule hierarchy
+* FME implementation
+* Implementation status
+* Version
 
 Fields that doesn’t affect functionality of the application: 
 * Definition
 * Error message
+* Descriptive question
+* Note
+* Quality element
+* Rule category
 
 It is possible to make following changes without going through the theme: 
 * Fixing typos
+* Editing field that does not affect the functionality of the application
 
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/C8_Typography.jpg" alt="Edit spelling - flowchart" width="60%">
 
@@ -281,21 +289,26 @@ Quality rules are always written with same format according to [RuleSpeak](http:
 * In definitions, please use keyword must.
 * Numeral values will be written according to English grammar. Integers and values smaller than ten will be expressed as a text. Value ranges are in a numerical format. 
 
+**Note** in some cases, error messages are already defined by FME transformer and thus they might not be formatted similarly. As a default, GeoE3 Quality Software do not re-format these messages.
+
 ## Error Concequences (Severity)
 
-Severity level of quality rules can be either a warning or a rejection. The type of severity level depends on the theme and the error type. Some quality rules can interrupt the process, for example if the feature does not contain geometry or violates some other rule. Other quality rules can cause a warning due to missing attribute information or erroneous topology, for example. 
+Severity level of quality rules can be FAIL, NOTE, FAIL/FIXED or ?. The type of severity level depends on the theme and the error type. Quality rules with severity level FAIL can interrupt the process of the feature, if it violates some other rules and cannot be fixed. If it is possile to fix the feautre automatically during the process, severity level is FAIL/FIXED. Other quality rules can cause a warning due to missing attribute information or erroneous topology, as an example. 
 
 GeoE3 Quality Software contains a simple model where consequences of errors are modelled in a following way:
 
 1) Rejective level quality rules reject a feature or the whole dataset if the it doesn’t meet specifications.  
-    * Consequence of rejective errors in **testing environment** of geospatial data suppliers: only single feature will be rejected. The feature doesn’t move into the integration database and you can inspect it from the quality report. Other (flawless) features will either pass the GeoE3 Quality Software or cause warnings. 
-    * Consequence of rejective errors in **productional environment**: the whole dataset will be rejected if it contains at least one erroneous feature. That prevents the data from moving and keeps the database consistent. Also, the topology stays coherent as it doesn’t get any missing values. You can see all rejections from the quality report afterwards. 
+    * Consequence of rejective errors in **testing environment** of geospatial data suppliers: only single feature will be rejected. The feature doesn’t proceed forward and you can inspect its details from the quality report. Other features will either pass the GeoE3 Quality Software or cause warnings. 
+    * Consequence of rejective errors in **productional environment**: the whole dataset will be rejected if it contains at least one erroneous feature. That prevents the data from moving and keeps the output database consistent. Also, the topology stays coherent as it doesn’t get any missing values. You can see all rejections from the quality report afterwards. 
 
-2) Warning level quality rules will clear erroneous attribute information of the feature in the case of single attribute information. The feature will move into the database and doesn’t affect processing other features. Warnings will be stored in the quality report. 
+2) Some rules try to fix errorneous feature automatically. If fixing is possible, the error will be stored in the quality report and the feature will continue forward. 
     * Consequences are similar in both environments (testing and productional) at the moment.
 
-3) Exception: Change detection radar
-    * The features with the same ID in input datasets, will be rejected before the processing. That means these features don’t move into the integration database. In the case of ID duplicates, it is important to communicate with customers to ensure logical consistency.
+3) Warning level quality rules will store the errors to the quality reports. The feature with the warning level quality error will continue its process as it doesn’t affect other rules.
+    * Consequences are similar in both environments (testing and productional) at the moment.
+
+4) Exception: Change detection radar
+    * The features with the same ID or geometry in input datasets, will be rejected before the processing. That means these features doesn't proceed forward and the error will be stored to the quality report. In the case of ID or geometry duplicates, it is important to communicate with customers to ensure logical consistency.
 
 **Note!** It is possible to use question mark (?) as severity level, if the rule is case-dependent or not implemented yet.  
 
