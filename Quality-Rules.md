@@ -1,6 +1,6 @@
 # Background
 
-This wiki page has been developed in the GeoE3 project for helping data producers, data suppliers, data integrators and data users to manage data quality using quality rules. This approach was originally developed in ESDIN project followed by ELF project. Quality rules then were further developed by the National Land Survey of Finland. The quality rules are partially based on the OGC CityGML Conceptual Model and Encoding Standard, and the book 'Modeling Guide for 3D Objects' produced by SIG3D Quality Working Group in 2014, and 
+This wiki page has been developed in the GeoE3 project for helping data producers, data suppliers, data integrators and data users to manage data quality using quality rules. This approach was originally developed in ESDIN project followed by ELF project. Quality rules then were further developed by the National Land Survey of Finland. The quality rules are partially based on the OGC CityGML Conceptual Model and Encoding Standard, and the book 'Modeling Guide for 3D Objects' produced by SIG3D Quality Working Group in 2014.
 
 The goals of GeoE3 (Geospatially Enabled Ecosystem for Europe) -project are 
 1) to enhance accessibility and interoperability of the geospatial and other data, 
@@ -10,13 +10,13 @@ The project started October 2020 and will last 3 years. More info on the project
 
 This wiki includes general information about quality rules and how to use them in the context of GeoE3 quality software. If you are interested in the process point of view, see [this page](https://github.com/opengeospatial/GEOE3/wiki/Data-Quality-Assurance/)
 
-Quality rules are based on general management of quality in data provider organization. GeoE3 approach on quality is part of the ETL (Extract, Transform and Load) process and is illustrated by the [business architecture](#Business-Architecture) and [service architecture](#Service-Architecture).
+Quality rules are based on general management of quality in data provider organization. GeoE3 approach on quality is part of the ETL (Extract, Transform and Load) process and is illustrated by the [business architecture](https://github.com/opengeospatial/GEOE3/wiki/Business-Architecture) and [service architecture](https://github.com/opengeospatial/GEOE3/wiki/Service-Architecture).
 
 # Theoretical Background of Quality Elements
 
-There are several definitions for data quality depending on perspective, use cases, roles or life-cycle phase. For example, data suppliers compare data set to its conceptual model and criteria, whereas end-user compare data to its use case and usability. Data has high quality, if its user say so. 
+There are several definitions for data quality depending on the perspective, use cases, roles or the life-cycle phase. For example, data suppliers compare data set to its conceptual model and criteria, whereas end-user compare data to its use case and usability. Data has high quality, if its user say so. 
 
-According to the ISO 19157 standard, the quality of geospatial data can be assessed with the help of the data quality information model. In addition of metadata quality, the model consists of five quality components: 1) Completeness, 2) Positional accuracy, 3) Thematic quality, 4) Temporal quality and 5) Logical consistency. Each of them has a few quality elements, like omission and commission. 
+According to the ISO 19157 standard, the quality of geospatial data can be assessed with the help of the data quality information model. In addition of the metadata quality, the model consists of five quality components: 1) Completeness, 2) Positional accuracy, 3) Thematic quality, 4) Temporal quality and 5) Logical consistency. Each of them has a few quality elements, like omission and commission. 
 
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Quality_Elements.jpg" alt="Quality elements and their hierarchy" width="60%">
 
@@ -53,7 +53,7 @@ According to the ISO 19157 standard, the quality of geospatial data can be asses
         </tr>
         <tr>
             <td>Format Consistency</td>
-            <td>Data is in appropriate format and thus can be saved</td>
+            <td>Data is in appropriate format and thus can be used</td>
         </tr>
         <tr>
             <td>Topological consistency</td>
@@ -62,40 +62,40 @@ According to the ISO 19157 standard, the quality of geospatial data can be asses
     </tbody>
 </table>
 
-The quality rules are focused only on logical consistency component as they can be fully automatized. Also, the logical consistency is the only mandatory component, when others are negotiable and depending on the agreed threshold. 
+The quality rules are focused mainly on logical consistency component as they can be fully automatized for complete datasets. Also, the logical consistency is the only mandatory component, when others are negotiable and usually depending on the agreed threshold. 
 
 It should be noted that correctness errors may cause completeness errors. For example, if some attribute is missing, it is more like conceptual error than omission because the data set does not comply with its conceptual schema. 
 
 The rules can be applied automatically to data sets by using an ETL-software (e.g. FME). 
 
-# Controlling Quality Rules together with an Excel Spreadsheet
+# Controlling Excel Spreadsheet of the Quality Rules
 
-These instructions apply mainly for Excel sheet used in GeoE3 project. You can find the Excel from the [main page](https://github.com/opengeospatial/GEOE3).
+These instructions apply mainly for the Excel sheet used in the GeoE3 project. You can find the Excel from the [main page](https://github.com/opengeospatial/GEOE3). In the same page, you can also find instructions controlling quality rules in the FME implementation.
 
 ## Definitions
 |Concept|Definitions|
 |:---|:---|
 |**Excel sheet of quality rules**|Excel file that contains definitions of the quality rules. It is stored in the GitHub to ensure that newest version is always achievable for every user. It is forbidden to keep local copy of the file and modify it over time without saving newest version to online after every edit session.|
 |**Implementation status**|Implementation status is a value domain representing implementation phase and life cycle. See [Implementation status](#Implementation-status).|
-|**Version**|Quality rule version. Version number increases every time when quality rule is modified in quality software. See [Version control](#version-control)|
-|**Quality rule ID**|Quality rule ID is an identification value that identifies the present version.|
+|**Version**|Quality rule version. Version number increases every time when quality rule is modified in the quality software. See [Version control](#version-control)|
+|**Quality rule ID**|Quality rule ID is an identification value that identifies the present version of the rule.|
 |**Severity level**|Severity level can be either FAIL, FIXED, NOTE or ? depending on how the quality software will process the feature. If severity level is FAIL, quality software will discard feature if it does not apply with the rule. See [Severity levels](#error-concequences-severity).|
-|**GeoE3 quality software**|Example program that applies quality rules automatically for to the data sets. Property of NLS-FI.|
+|**GeoE3 quality software**|Example FME based program, which applies quality rules automatically for to the data sets.|
 |**Integration database**|Database that contains different types of data sets from several sources and/or authors.|
 
 ## Implementation status
 
-You can set the status of implementation by using drop-down menus in Excel or typing the status directly into the cell. Excel will allow only the pre-defined names. 
+Implementation status tells the current status of the rule in the GeoE3 quality software. You can set the status by using drop-down menus in Excel or typing the status directly into the cell. Excel will allow only the pre-defined names. 
 
 |Status|Definition|
 |:---|:---|
-|**Draft**|The development team or a theme can create new rules, which will automatically belongs to the draft phase at first. You can freely modify draft rules without creating a new version. The rules in the draft phase will be defined for the possible implementation.|
+|**Draft**|The development team can create new rules, which will automatically belongs to the draft phase at first. You can freely modify draft rules without creating a new version because they are not implemented yet. The rules in the draft phase will be defined for the possible implementation.|
 |**Definition ready**|When the draft is complete, the status of implementation changes. The rule to be accepted for the definition is placed in the ’definition ready’ state for waiting for a review of the other stakeholders.|
 |**In the work queue**|If the rule and its definition are commonly accepted by all stakeholders, the rule will be set into ’in the work queue’ state. In this case, the product owner will prioritize the rule and it will move further into the ’under implementation’ category.| 
 |**Under implementation**|The status will change into ’Under implementation’ when the rule moves into the development period.|
 |**Implemented**|The rule is implemented on the application and it will be published to the users together with the next application version.|
-|**Deletion**|Implemented rule or some version of it will be completely removed from the quality software. The corresponding row in Excel will remain but the status will change to ’Deletion’. Also, removable rules will move into the ’deleted rules’ tab in Excel.|
-|**Disabled**|Implemented rule is disabled and GeoE3 Quality Software doesn’t check the rule. Its application implementation is not removed, which means you can easily reactivate the rule.|
+|**Deletion**|Implemented rule or some version of it will be completely removed from the quality software. The corresponding row in Excel will remain but the status will change to ’Deletion’. Also, removed rules will move into the ’deleted rules’ tab in Excel.|
+|**Disabled**|Implemented rule is disabled temporarily and the GeoE3 Quality Software doesn’t check the rule. The application implementation is not removed, which means you can easily reactivate the rule.|
 
 ## Version Control
 Principles:
@@ -104,16 +104,17 @@ Principles:
 * As a default, you shouldn’t modify the existing rule, which status is at least "definition ready”. It is preferable to create a new version of that rule (see exception: [Edit spelling of the quality rule](#Edit-Spelling-of-the-Implemented-Quality-Rule)
 * Note: The Excel sheet must correspond with the application implementation
 
+
 The versions are managed at two different levels:
 1) **The newest version of the Excel sheet is always stored online**
   * After every modification, you should save Excel sheet to online in order to ensure that the newest version is achievable online. 
     * The work can be unfinished when you commit changes (see [Implementation status](#Implementation-status)). Every time you save the sheet, you should also upload it to online. 
     * Report your changes to the commit message.
     * It is forbidden to keep and modify local version of the file without uploading it to online.
-2) **The newest versions of quality rules are stored into Excel file**
+2) **The newest versions of quality rules are stored into the Excel file**
   * Creating a new quality rule or editing existing rule starts always on a new row. 
     * Every new rule has unique identifier and a name.
-    * When existing rule is modified, version number will increase.
+    * When the existing rule is modified, version number will increase.
   * Never delete any rules from Excel
 
 
@@ -132,8 +133,8 @@ Main steps of the process:
 **Note!** Please check the scenario flowcharts for the different use cases before making any changes.
 
 1. [Create new quality rule](#Create-New-Quality-Rule)
-2. [Change implemented quality rule (published rule)](#Change-Implemented-Quality-Rule-(Published-Rule))
-3. [Change or delete quality rule under implementation (unpublished rule)](#Change-or-Delete-the-Rule-under-Implementation-(Unpublished-Rule))
+2. [Change implemented quality rule (published rule)](#Change-Implemented-Quality-Rule-Published-Rule)
+3. [Change or delete quality rule under implementation (unpublished rule)](#Change-or-Delete-the-Rule-under-Implementation-Unpublished-Rule)
 4. [Disable quality rule](#Disable-the-Quality-Rule)
 5. [Re-enable quality rule](#Re-enable-the-Quality-Rule)
 6. [Delete implemented quality rule](#Delete-Implemented-Quality-Rule)
@@ -141,14 +142,14 @@ Main steps of the process:
 
 ## Create New Quality Rule
 
-If there are not similar implemented rule, you can create a new one. <br><br>
+If there is no similar implemented rule, you can create a new one. <br><br>
 New quality rule will be always written on a new row in Excel. The row contains at least the necessary information of the rule:
-* The rule gets unique identifier (ID) and the name
+* The rule gets the unique identifier (ID) and the name
 * How the rule is implemented into GeoE3 quality software (E.g. name of the transformer or the function in FME)
-* Definition and error message are written according to RuleSpeak-practicalities 
+* Definition and error message are written according to the RuleSpeak-practicalities 
 * Severity level
 * Implementation status
-* Version number to indicate if the rule has modified
+* Version number
 
 Simple flowchart:
 
@@ -181,27 +182,27 @@ Detailed flowchart:
 Changing the rule during the implementation can be necessary if there are need for changes, and the new quality rule or the new version has been moved into implementation phase
 
 * Consider demand with the product owner
-* The product owner submits changes to the team for implementation
+* The product owner submits changes to the team for the implementation
 
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/C4_Change_or_delete_the_rule_under_implementation.jpg" alt="Change or delete the rule - flowchart" width="60%">
 
 ## Disable the Quality Rule
-It is possible to disable quality rule temporarily. That might happen if there is need to collect new attribute information, or if the rule is not relevant for the certain dataset, for example. 
+It is possible to disable quality rule temporarily. That might happen if there is need to collect new attribute information, or if the rule is not relevant for the certain dataset, as an example. 
 
-* Consider demand with product owner
-* Product owner prioritize the disabling
+* Consider demand with the product owner
+* The product owner prioritize disabling
 
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/C5_Disable.jpg" alt="Disable rule - flowchart" width="60%">
 
 ## Re-enable the Quality Rule
 It is possible to activate rules again, if they were disabled earlier.
-* Consider need with product owner
-* Product owner will prioritize implementation
+* Consider need with the product owner
+* The product owner will prioritize implementation
 
 <img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/C7_Re-enable.jpg" alt="Re-enable rule - flowchart" width="60%">
 
 ## Delete Implemented Quality Rule
-If there are no use for the quality rules anymore, the rules can be deleted. If some rules are deleted, it is important to inform customers so they can adapt their processes. Note that deleting some rule can affect another rules as well.
+If there are no use for the quality rules anymore, the rules can be deleted. If some rules are deleted, it is important to inform customers so they can adapt their processes. Note that deleting some rule can affect to the results of the another rules.
 
 * The development team can delete quality rule if there is a newer version of it.
 
@@ -244,13 +245,13 @@ Quality rules are always written with same format according to [RuleSpeak](http:
 
 ## Error Concequences (Severity)
 
-Severity level of quality rules can be FAIL, NOTE, FIXED or ?. The type of severity level depends on the theme and the error type. Quality rules with severity level FAIL can interrupt the process of the feature, if it violates some other rules and cannot be fixed. If FME can fix the feature automatically during the process, severity level is FIXED. Other quality rules can cause a warning due to missing attribute information or erroneous topology, as an example. 
+Severity level of quality rules can be FAIL, NOTE, FIXED or ?. The type of severity level depends on the theme and the error type. Quality rules with severity level FAIL can interrupt the process of the feature, if it violates some other rules and cannot be fixed. If the FME can fix the feature automatically during the process, severity level is FIXED. Other quality rules can cause a warning e.g. due to missing attribute information or erroneous topology.
 
 GeoE3 Quality Software contains a simple model where consequences of errors are modelled in a following way:
 
-1) Rejective level quality rules reject a feature or the whole dataset if the it doesn’t meet specifications.  
-    * Consequence of rejective errors in **testing environment** of geospatial data suppliers: only single feature will be rejected. The feature doesn’t proceed forward and you can inspect its details from the quality report. Other features will either pass the GeoE3 Quality Software or cause warnings. 
-    * Consequence of rejective errors in **productional environment**: the whole dataset will be rejected if it contains at least one erroneous feature. That prevents the data from moving and keeps the output database consistent. Also, the topology stays coherent as it doesn’t get any missing values. You can see all rejections from the quality report afterwards. 
+1) Rejective level quality rules reject a feature or the whole dataset if it doesn’t meet specifications.  
+    * Consequence of rejective errors in **the testing environment** of geospatial data suppliers: only single feature will be rejected. The feature doesn’t proceed forward and you can inspect its details from the quality report. Other features will either pass the GeoE3 Quality Software or cause warnings. 
+    * Consequence of rejective errors in **the productional environment**: the whole dataset will be rejected if it contains at least one erroneous feature. That prevents the data from moving and keeps the output database consistent. Also, the topology stays coherent as it doesn’t get any missing values. You can see all rejections from the quality report afterwards. 
 
 2) Some rules try to fix errorneous feature automatically. If fixing is possible, the error will be stored in the quality report and the feature will continue forward. 
     * Consequences are similar in both environments (testing and productional) at the moment.
@@ -259,15 +260,16 @@ GeoE3 Quality Software contains a simple model where consequences of errors are 
     * Consequences are similar in both environments (testing and productional) at the moment.
 
 4) Exception: Change detection radar
-    * The features with the same ID or geometry in input datasets, will be rejected before the processing. That means these features doesn't proceed forward and the error will be stored to the quality report. In the case of ID or geometry duplicates, it is important to communicate with customers to ensure logical consistency.
+    * The features with the same ID or geometry in input datasets, will be rejected before processing. That means these features doesn't proceed forward and the error will be stored to the quality report. In the case of ID or geometry duplicates, it is important to communicate with customers to ensure logical consistency.
 
 **Note!** It is possible to use question mark (?) as severity level, if the rule is case-dependent or not implemented yet.  
-
-# Quality Rules Excel Sheet
-You can find the current version of the quality rules [here](https://github.com/opengeospatial/GEOE3). The reading instructions are provided within the file.
 
 # Publishing Quality Rules
 The quality rules will always be published at the same time, when the new application version is published. The end-user should have access to the document that defines the newest version of the quality rules corresponding to the quality software. That report will benefit end-users by helping them to respond and investigate the defined quality specification. It is important to describe quality of the assured data. 
 
 * Rules are published every time, when the quality monitoring software are moved into the testing or production environment of geospatial data producters. 
 * The publication of quality rules is always syncronized to the Excel. That means, they both has the same timestamp.
+
+
+# Quality Rules Excel Sheet
+You can find the current version of the quality rules [here](https://github.com/opengeospatial/GEOE3). The reading instructions are provided within the file.
