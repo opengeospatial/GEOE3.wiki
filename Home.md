@@ -4,12 +4,12 @@ Geospatially Enabled Ecosystem for Europe, GeoE3, is a project co-financed by th
 
 This wiki covers:
 
-[Business Architecture](./Business-Architecture)
+[Business Architecture](https://github.com/opengeospatial/GEOE3/wiki/Business-Architecture)
 
-[Service Architecture](./Service-Architecture)
+[Service Architecture](https://github.com/opengeospatial/GEOE3/wiki/Service-Architecture)
 
-[Data Quality Assurance](./Data-Quality-Assurance)
+[Data Quality Assurance](https://github.com/opengeospatial/GEOE3/wiki/Data-Quality-Assurance)
 
-[Quality Rules](./Quality_Rules)
+[Quality Rules](https://github.com/opengeospatial/GEOE3/wiki/Quality-Rules)
 
 [Glossary](https://github.com/opengeospatial/GEOE3/wiki/Glossary)
