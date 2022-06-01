@@ -12,4 +12,6 @@ This wiki covers:
 
 [Quality Rules](https://github.com/opengeospatial/GEOE3/wiki/Quality-Rules)
 
+[Life Cycle Rules](https://github.com/opengeospatial/GEOE3/wiki/Life-Cycle-Rules)
+
 [Glossary](https://github.com/opengeospatial/GEOE3/wiki/Glossary)
