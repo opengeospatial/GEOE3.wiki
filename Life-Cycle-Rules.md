@@ -81,7 +81,7 @@ The actions are always performed based on the highest possible overlapping level
  >* Do not modify or replace the old feature
  >* Add new feature and write error message in metadata/attributes of both intersecting parts
 
-<img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/LifeCycle_Intersecting.png" alt="Intersecting Venn Diagram" width="60%">
+<img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Lifecycle_Intersecting.png" alt="Intersecting Venn Diagram" width="40%">
 
 ### 2. Overlapping
 2. Features are **overlapping** if they touch each other more than 5 %, but less than 50 % of their total area.
@@ -90,7 +90,7 @@ The actions are always performed based on the highest possible overlapping level
 
  >* **NOTE**: It is important to check all features before any deletion
 
-<img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/LifeCycle_Overlapping.png" alt="Overlapping Venn Diagram" width="60%">
+<img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Lifecycle_Overlapping.png" alt="Overlapping Venn Diagram" width="40%">
 
 ### 3. Identical
 3. Features are **identical** if they overlap more than 50 % of their total area. In that case, the area of the new feature should be 0.5 – 2 times as large as the area of the old feature.
@@ -104,4 +104,4 @@ b) No matching ID
  >* Create a new feature with a unique ID
  >* Archive and replace the old feature
 
-<img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/LifeCycle_Identical.png" alt="Identical Geometry Venn Diagram" width="60%">
+<img src="https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Lifecycle_Identical.png" alt="Identical Geometry Venn Diagram" width="40%">
