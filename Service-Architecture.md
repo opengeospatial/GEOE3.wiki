@@ -3,7 +3,7 @@
 This document describes the envisaged service architecture for the ecosystem of services being built in the GeoE3 (Geospatially Enabled Ecosystem for Europe) project. The architecture aims at a modular structure, relying on OGC API family of services. While data are provided from numerous distributed services, the client is provided with a single point of access. The service architecture is presented in Figure 1 below.
 Metadata is provided from the European Data Portal catalog service, retrieved via CS-W from national sources. Optionally an OGC API Records service might be tested as an early adaptor for demonstrational purposes. 
  
-![](https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/Technical_architecture_v1.png)
+![](https://github.com/opengeospatial/GEOE3/blob/main/wiki_images/technical_architecture_v1.png)
 
 In case of non-open data, the authentication is done with a separate APIKEY authenticator. The requests are authenticated both in European cross border implementation and in data services. Ideally this should be avoided, however. 
 Where applicable, the services should support a change-only data provision based on, for example, INSPIRE lifespan tags. However, such functionality is not reasonable for example with constantly updating meteorological data. 
